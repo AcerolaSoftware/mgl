@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\src\achievement\mgl_achievement_server.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_fade.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_player.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_sampletype_convert.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_source_instance.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_stream_queue.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_voice_storage.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\renderer\mgl_audio_renderer_xaudio2.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_loader.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_stream_voice.cc" />
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_voice.cc" />
+    <ClCompile Include="..\..\..\..\src\common\mgl_byte_stream.cc" />
+    <ClCompile Include="..\..\..\..\src\common\mgl_color_xterm.cc" />
+    <ClCompile Include="..\..\..\..\src\common\mgl_singleton.cc" />
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_handle.cc" />
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_notifier.cc" />
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_register_list.cc" />
+    <ClCompile Include="..\..\..\..\src\file\delegate\mgl_file_delegate_posix.cc" />
+    <ClCompile Include="..\..\..\..\src\file\delegate\mgl_file_delegate_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_accessor.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_access_work.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_handle.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_mounter.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_path.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_path_view.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_throwing_handle.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_throwing_utility.cc" />
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_utility.cc" />
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initialize.cc" />
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initializer_delegate.cc" />
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initializer_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_delegate_directinput.cc" />
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_delegate_xinput.cc" />
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_server.cc" />
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_state.cc" />
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_delegate_event.cc" />
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_delegate_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_server.cc" />
+    <ClCompile Include="..\..\..\..\src\input\mgl_input_bounds.cc" />
+    <ClCompile Include="..\..\..\..\src\input\mouse\mgl_mouse_delegate_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\input\mouse\mgl_mouse_server.cc" />
+    <ClCompile Include="..\..\..\..\src\input\touch\mgl_touch_delegate_event.cc" />
+    <ClCompile Include="..\..\..\..\src\input\touch\mgl_touch_server.cc" />
+    <ClCompile Include="..\..\..\..\src\leaderboard\mgl_leaderboard_server.cc" />
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory.cc" />
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory_default_allocator.cc" />
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory_fixed_size_allocator.cc" />
+    <ClCompile Include="..\..\..\..\src\mgl_application_delegate.cc" />
+    <ClCompile Include="..\..\..\..\src\platform\win32\mgl_win32_main.cc" />
+    <ClCompile Include="..\..\..\..\src\platform\win32\mgl_win32_window.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_device.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_line_renderer.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_rectangle_renderer.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_renderer_2d.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_sprite_renderer.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_texture_generator.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_texture_resource.cc" />
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_wic_texture_loader.cc" />
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_ascii_font.cc" />
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_font.cc" />
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_font_storage.cc" />
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_indexed_font_resource.cc" />
+    <ClCompile Include="..\..\..\..\src\render\mgl_renderer_set.cc" />
+    <ClCompile Include="..\..\..\..\src\render\mgl_texture.cc" />
+    <ClCompile Include="..\..\..\..\src\render\mgl_texture_storage.cc" />
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata.cc" />
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata_chunk_register.cc" />
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata_server.cc" />
+    <ClCompile Include="..\..\..\..\src\system\application\mgl_application_module_common.cc" />
+    <ClCompile Include="..\..\..\..\src\system\application\mgl_application_module_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_elapsed_timer.cc" />
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_module_default.cc" />
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_module_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\system\debug\mgl_debug_module_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\system\locale\mgl_locale_module_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\system\mgl_system_module_set.cc" />
+    <ClCompile Include="..\..\..\..\src\system\window\mgl_window_module_win32.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node_list.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node_sublist.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_thread.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_thread_pool.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_weak_node.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_character.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_converter.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_format.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_format_argument.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_index_converter.cc" />
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_stream.cc" />
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_event_context.cc" />
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_event_default_delegate.cc" />
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_widget.cc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_server_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_fade.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_player.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_sampletype_convert.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_source.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_source_instance.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_stream_queue.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_voice_storage.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\renderer\mgl_audio_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\renderer\mgl_audio_renderer_xaudio2.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_voice.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_loader.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_stream_voice.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_voice.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\containers\mgl_array.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\containers\mgl_array_2d.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_alignment.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_bit.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_byte_stream.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color_xterm.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_range.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_result_wrapper.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_singleton.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_unique_ptr.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_handle.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_notifier.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_register_list.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_types.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\delegate\mgl_file_delegate_posix.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\delegate\mgl_file_delegate_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_accessor.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_access_work.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_handle.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_mounter.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_mount_work.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_path.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_path_view.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_throwing_handle.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_throwing_utility.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_utility.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\hash\mgl_hash_fnv1a.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initialize.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initializer_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initializer_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate_directinput.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate_xinput.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_state.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate_event.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_keycode.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mgl_input_bounds.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_delegate_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_event.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_state.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_delegate_event.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_state.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_clipdata.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_server_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_math_utility.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_matrix4x4.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_rectangle.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_vector2.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_vector4.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_allocator.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_default_allocator.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_fixed_size_allocator.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_utility.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\mgl.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_application_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_environment.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_version.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_com_using.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_main.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_window.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\random\mgl_random_xorshift.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_device.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_line_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_object_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_rectangle_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_renderer_2d.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_sprite_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_texture_generator.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_texture_resource.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_wic_texture_loader.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_ascii_font.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_glyph.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_option.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_resource.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_storage.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_indexed_font_resource.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_draw_option_2d.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_object_renderer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_render.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_2d.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_2d_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_set.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_render_types.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_generator.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_loader.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_resource.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_storage.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_chunk.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_chunk_register.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_server.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_server_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_containers.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_hash.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_memory.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_string.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_common.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_default.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_interface.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_elapsed_timer.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_default.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_interface.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_default.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_interface.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_info.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_default.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_interface.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_application.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_chrono.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_debug_macro.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_locale.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_module_set.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_window.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_default.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_interface.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_win32.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_default_task_node.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list_element.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_sublist.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_thread.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_thread_pool.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_weak_node.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_character.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_converter.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format_argument.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format_options.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_index_converter.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_stream.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_context.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_default_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_delegate.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_listener.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_widget.h" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{04d8d0d4-f505-4b28-b393-6be23f08f678}</ProjectGuid>
+    <RootNamespace>mglwin32</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <EnableClangTidyCodeAnalysis>true</EnableClangTidyCodeAnalysis>
+    <ClangTidyChecks>-hicpp-signed-bitwise,-readability-implicit-bool-conversion</ClangTidyChecks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../../../../include/</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../../../../include/</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../../../../include/</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../../../../include/</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

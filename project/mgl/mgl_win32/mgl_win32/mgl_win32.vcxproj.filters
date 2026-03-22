@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="ソース ファイル\audio">
+      <UniqueIdentifier>{85d19ac9-c303-4fde-aae2-5034efe3054f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\event">
+      <UniqueIdentifier>{53b1e346-02c4-4fd3-8b36-56a6c0132510}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\file">
+      <UniqueIdentifier>{d97f25aa-e65f-454e-8a65-b165db27925c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\input">
+      <UniqueIdentifier>{5cb7246b-193e-4552-9d78-b2f193ee5a99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\platform">
+      <UniqueIdentifier>{1fd0234e-bb7b-4d81-b1be-2a1345d16c5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\render">
+      <UniqueIdentifier>{d310da83-adda-4b03-8d3e-1532990bc80c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system">
+      <UniqueIdentifier>{fdd027ac-54c0-4656-97a4-36872b810137}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\audio">
+      <UniqueIdentifier>{69679fdc-3ea7-455b-b7a5-66d6b411cb7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\event">
+      <UniqueIdentifier>{489e8afb-2149-4da7-be84-26932952a00e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\file">
+      <UniqueIdentifier>{b01680d5-68fb-4c96-9f54-49367e22da1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\input">
+      <UniqueIdentifier>{235724d9-0e81-4a4a-86c0-e0053f6f8cba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\platform">
+      <UniqueIdentifier>{d4f930a3-e0e0-4c37-96dc-8aba64ef9b65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\render">
+      <UniqueIdentifier>{beeb4f14-72dd-4295-8c44-d5cb040108af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system">
+      <UniqueIdentifier>{b800283d-5346-42cf-a4c0-195fa3a7921e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\audio\voice">
+      <UniqueIdentifier>{53623b1a-289f-4ae3-9c72-3ac938865039}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\audio\renderer">
+      <UniqueIdentifier>{381d23af-edb5-4567-b383-68fab5ae21f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\file\delegate">
+      <UniqueIdentifier>{6dce25a4-1cea-4e29-94ac-fb3648ae594c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\input\gamepad">
+      <UniqueIdentifier>{3405f05a-a4b1-4ff8-bc7b-a0493a772e70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\input\keyboard">
+      <UniqueIdentifier>{50cc1bc6-c5b4-48a1-bbb7-95a6d3516572}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\input\mouse">
+      <UniqueIdentifier>{ceb2f870-d55d-4e69-b654-0d7fe9764998}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\input\touch">
+      <UniqueIdentifier>{f59b5f06-1f4a-4bbc-8ed9-115b22b68d5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system\application">
+      <UniqueIdentifier>{c927ca1c-14b7-48b9-a14a-c24d0eb53c05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system\chrono">
+      <UniqueIdentifier>{5fe56824-c919-457c-986c-4d5c86bdf759}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system\debug">
+      <UniqueIdentifier>{f6a3dd5a-905f-45c7-be86-16bb114f81a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system\locale">
+      <UniqueIdentifier>{7844d0b1-d80c-498d-acc6-e686326071c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\system\window">
+      <UniqueIdentifier>{6f89190b-5ede-4dc0-a00e-bb0052a3de46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\audio\renderer">
+      <UniqueIdentifier>{e3d0356b-f779-4490-964f-5b8f7db42240}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\audio\voice">
+      <UniqueIdentifier>{e09a9bbe-fa4a-41cf-9810-fd38ebb135d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\file\delegate">
+      <UniqueIdentifier>{be7687e2-4232-41a8-9ff0-bd41a5e2d7e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\input\gamepad">
+      <UniqueIdentifier>{7c549e44-6e37-4666-9b74-41b22db65498}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\input\keyboard">
+      <UniqueIdentifier>{ee2718cb-8b90-4c09-8b9d-8659c6fb5cb0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\input\mouse">
+      <UniqueIdentifier>{6fb5d32e-b83f-4604-969b-e7917a2cd516}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\input\touch">
+      <UniqueIdentifier>{9788ff5d-d792-44fb-ac5a-40d24a19122a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system\application">
+      <UniqueIdentifier>{78f0aecd-83b0-4b08-8985-14b4095f4485}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system\chrono">
+      <UniqueIdentifier>{9b656fdc-6947-443b-beeb-5c3744264fae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system\debug">
+      <UniqueIdentifier>{a2abf4d7-b513-4d4b-b8bb-96656dbb5a27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system\locale">
+      <UniqueIdentifier>{375a797c-0dc1-46eb-b240-96f20a2234b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\system\window">
+      <UniqueIdentifier>{024784a2-f32e-43d9-9116-a9dacb39ec16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\common">
+      <UniqueIdentifier>{49d1326f-8336-4fa4-a9cf-f8ea9bfdfa20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\hash">
+      <UniqueIdentifier>{cc3a8a57-c310-43c0-876a-c30f05f9ba2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\math">
+      <UniqueIdentifier>{dc92f7f3-b203-4420-9dfb-884e2d3fd7f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\platform\win32">
+      <UniqueIdentifier>{35d46696-bad2-42b7-8ef3-c9af0fdde9f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\platform\win32">
+      <UniqueIdentifier>{fae7d135-d97e-442e-9453-8fe70d997af4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\render\d3d11">
+      <UniqueIdentifier>{409c63a3-a0fa-4bca-aba3-75dc4e53b8d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\render\d3d11">
+      <UniqueIdentifier>{96957a0e-f75a-407b-a88c-b55e8ed56f41}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\initialize">
+      <UniqueIdentifier>{15e991df-5a4e-4d67-a4b9-f0af54432057}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\initialize">
+      <UniqueIdentifier>{c76e0123-1264-4b83-b571-15787a3c49ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\render\font">
+      <UniqueIdentifier>{a4aacabf-62be-49b8-a160-7e283a886f3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\render\font">
+      <UniqueIdentifier>{f96d7d6d-d43e-4ad2-a4d1-d2c10e770b49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\text">
+      <UniqueIdentifier>{0a45124a-b85d-48ae-947c-f24abcc284d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\text">
+      <UniqueIdentifier>{8205dc9e-60d2-4cc5-9c90-c87412d6a7f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\task">
+      <UniqueIdentifier>{5cf8b4ed-5304-43c7-9111-2f264f46ff94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\task">
+      <UniqueIdentifier>{57ffcc7d-9598-47ba-b025-b5f6c612b739}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\common">
+      <UniqueIdentifier>{12b3ad2f-4321-4063-b79f-596b692990e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\achievement">
+      <UniqueIdentifier>{f812b6e7-18ad-409d-9478-1b2ab345da0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\leaderboard">
+      <UniqueIdentifier>{8f85ae91-78dd-4bb7-86b4-d016d5cb3561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\leaderboard">
+      <UniqueIdentifier>{e7a050c8-27db-4bd4-ba52-21a6386530b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\achievement">
+      <UniqueIdentifier>{60b35436-e852-4dd1-b876-d1e0c2e48e3d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\ui">
+      <UniqueIdentifier>{7f955c03-5609-4dc5-bacf-f8c455a69056}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\ui">
+      <UniqueIdentifier>{876a2d91-8a3a-4fdf-b70f-634c83e1db3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\savedata">
+      <UniqueIdentifier>{c89bdb71-dd73-4b2c-b03f-53e2767b11de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\savedata">
+      <UniqueIdentifier>{9f9363f6-64b8-4b24-aebb-51cdf5c45ddb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\random">
+      <UniqueIdentifier>{84c1a4db-5765-4c45-a548-988a969868a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\memory">
+      <UniqueIdentifier>{056f8b39-6e45-4cab-b8b4-4dadad0303ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\memory">
+      <UniqueIdentifier>{db8d5f43-2f4b-429b-a2a0-7daffc9f50e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\stl">
+      <UniqueIdentifier>{5fc95e46-e2ce-4f85-b19e-268173eb6f9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\common\containers">
+      <UniqueIdentifier>{d57fff03-78b7-42ef-8c10-133278b2685c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_stream_voice.cc">
+      <Filter>ソース ファイル\audio\voice</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_voice.cc">
+      <Filter>ソース ファイル\audio\voice</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\voice\mgl_audio_wave_loader.cc">
+      <Filter>ソース ファイル\audio\voice</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_fade.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_player.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_sampletype_convert.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_stream_queue.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_voice_storage.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_notifier.cc">
+      <Filter>ソース ファイル\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_register_list.cc">
+      <Filter>ソース ファイル\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\event\mgl_event_handle.cc">
+      <Filter>ソース ファイル\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_access_work.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_accessor.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_mounter.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\delegate\mgl_file_delegate_posix.cc">
+      <Filter>ソース ファイル\file\delegate</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_server.cc">
+      <Filter>ソース ファイル\input\gamepad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_state.cc">
+      <Filter>ソース ファイル\input\gamepad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_server.cc">
+      <Filter>ソース ファイル\input\keyboard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_delegate_event.cc">
+      <Filter>ソース ファイル\input\keyboard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\mouse\mgl_mouse_server.cc">
+      <Filter>ソース ファイル\input\mouse</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\touch\mgl_touch_delegate_event.cc">
+      <Filter>ソース ファイル\input\touch</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\touch\mgl_touch_server.cc">
+      <Filter>ソース ファイル\input\touch</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\mgl_input_bounds.cc">
+      <Filter>ソース ファイル\input</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\mgl_texture.cc">
+      <Filter>ソース ファイル\render</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\mgl_texture_storage.cc">
+      <Filter>ソース ファイル\render</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\application\mgl_application_module_common.cc">
+      <Filter>ソース ファイル\system\application</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_elapsed_timer.cc">
+      <Filter>ソース ファイル\system\chrono</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_module_default.cc">
+      <Filter>ソース ファイル\system\chrono</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\mgl_application_delegate.cc">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\platform\win32\mgl_win32_main.cc">
+      <Filter>ソース ファイル\platform\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\platform\win32\mgl_win32_window.cc">
+      <Filter>ソース ファイル\platform\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_device.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_renderer_2d.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_texture_resource.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_rectangle_renderer.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_sprite_renderer.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initialize.cc">
+      <Filter>ソース ファイル\initialize</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initializer_delegate.cc">
+      <Filter>ソース ファイル\initialize</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\initialize\mgl_initializer_win32.cc">
+      <Filter>ソース ファイル\initialize</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_texture_generator.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\delegate\mgl_file_delegate_win32.cc">
+      <Filter>ソース ファイル\file\delegate</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_wic_texture_loader.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\debug\mgl_debug_module_win32.cc">
+      <Filter>ソース ファイル\system\debug</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\application\mgl_application_module_win32.cc">
+      <Filter>ソース ファイル\system\application</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\window\mgl_window_module_win32.cc">
+      <Filter>ソース ファイル\system\window</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\locale\mgl_locale_module_win32.cc">
+      <Filter>ソース ファイル\system\locale</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\chrono\mgl_chrono_module_win32.cc">
+      <Filter>ソース ファイル\system\chrono</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\keyboard\mgl_keyboard_delegate_win32.cc">
+      <Filter>ソース ファイル\input\keyboard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\mouse\mgl_mouse_delegate_win32.cc">
+      <Filter>ソース ファイル\input\mouse</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_delegate_xinput.cc">
+      <Filter>ソース ファイル\input\gamepad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\input\gamepad\mgl_gamepad_delegate_directinput.cc">
+      <Filter>ソース ファイル\input\gamepad</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\renderer\mgl_audio_renderer_xaudio2.cc">
+      <Filter>ソース ファイル\audio\renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\d3d11\mgl_d3d11_line_renderer.cc">
+      <Filter>ソース ファイル\render\d3d11</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_ascii_font.cc">
+      <Filter>ソース ファイル\render\font</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_font.cc">
+      <Filter>ソース ファイル\render\font</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_font_storage.cc">
+      <Filter>ソース ファイル\render\font</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_format.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_format_argument.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node_list.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_weak_node.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\achievement\mgl_achievement_server.cc">
+      <Filter>ソース ファイル\achievement</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\leaderboard\mgl_leaderboard_server.cc">
+      <Filter>ソース ファイル\leaderboard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_character.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_index_converter.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_stream.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_widget.cc">
+      <Filter>ソース ファイル\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata_chunk_register.cc">
+      <Filter>ソース ファイル\savedata</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata_server.cc">
+      <Filter>ソース ファイル\savedata</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\savedata\mgl_savedata.cc">
+      <Filter>ソース ファイル\savedata</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory.cc">
+      <Filter>ソース ファイル\memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory_default_allocator.cc">
+      <Filter>ソース ファイル\memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\memory\mgl_memory_fixed_size_allocator.cc">
+      <Filter>ソース ファイル\memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\text\mgl_text_converter.cc">
+      <Filter>ソース ファイル\text</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\common\mgl_singleton.cc">
+      <Filter>ソース ファイル\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\system\mgl_system_module_set.cc">
+      <Filter>ソース ファイル\system</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\mgl_renderer_set.cc">
+      <Filter>ソース ファイル\render</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\common\mgl_byte_stream.cc">
+      <Filter>ソース ファイル\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_handle.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_throwing_handle.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_throwing_utility.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_utility.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node_sublist.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\render\font\mgl_indexed_font_resource.cc">
+      <Filter>ソース ファイル\render\font</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\common\mgl_color_xterm.cc">
+      <Filter>ソース ファイル\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_path.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\file\mgl_file_path_view.cc">
+      <Filter>ソース ファイル\file</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_event_context.cc">
+      <Filter>ソース ファイル\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\ui\mgl_ui_event_default_delegate.cc">
+      <Filter>ソース ファイル\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\audio\mgl_audio_source_instance.cc">
+      <Filter>ソース ファイル\audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_thread.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_thread_pool.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\renderer\mgl_audio_renderer.h">
+      <Filter>ヘッダー ファイル\audio\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_loader.h">
+      <Filter>ヘッダー ファイル\audio\voice</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_stream_voice.h">
+      <Filter>ヘッダー ファイル\audio\voice</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_wave_voice.h">
+      <Filter>ヘッダー ファイル\audio\voice</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\voice\mgl_audio_voice.h">
+      <Filter>ヘッダー ファイル\audio\voice</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_defs.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_fade.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_player.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_sampletype_convert.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_source.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_stream_queue.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_voice_storage.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_result_wrapper.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_singleton.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_bit.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_notifier.h">
+      <Filter>ヘッダー ファイル\event</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_register_list.h">
+      <Filter>ヘッダー ファイル\event</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_types.h">
+      <Filter>ヘッダー ファイル\event</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event.h">
+      <Filter>ヘッダー ファイル\event</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\event\mgl_event_handle.h">
+      <Filter>ヘッダー ファイル\event</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_access_work.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_accessor.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_defs.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_delegate.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_handle.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_mount_work.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_mounter.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_throwing_handle.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_throwing_utility.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\delegate\mgl_file_delegate_posix.h">
+      <Filter>ヘッダー ファイル\file\delegate</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\hash\mgl_hash_fnv1a.h">
+      <Filter>ヘッダー ファイル\hash</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mgl_input_bounds.h">
+      <Filter>ヘッダー ファイル\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_server.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_state.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate_event.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_keycode.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_server.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_delegate.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_event.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_server.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_state.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch.h">
+      <Filter>ヘッダー ファイル\input\touch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_delegate.h">
+      <Filter>ヘッダー ファイル\input\touch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_delegate_event.h">
+      <Filter>ヘッダー ファイル\input\touch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_server.h">
+      <Filter>ヘッダー ファイル\input\touch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\touch\mgl_touch_state.h">
+      <Filter>ヘッダー ファイル\input\touch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_rectangle.h">
+      <Filter>ヘッダー ファイル\math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_vector2.h">
+      <Filter>ヘッダー ファイル\math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_math_utility.h">
+      <Filter>ヘッダー ファイル\math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_render_types.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_2d.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_set.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_loader.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_resource.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_storage.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_draw_option_2d.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_object_renderer.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_render.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_debug_macro.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_locale.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_module_set.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_window.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_application.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\mgl_system_chrono.h">
+      <Filter>ヘッダー ファイル\system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_common.h">
+      <Filter>ヘッダー ファイル\system\application</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_default.h">
+      <Filter>ヘッダー ファイル\system\application</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_interface.h">
+      <Filter>ヘッダー ファイル\system\application</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_defs.h">
+      <Filter>ヘッダー ファイル\system\chrono</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_elapsed_timer.h">
+      <Filter>ヘッダー ファイル\system\chrono</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_default.h">
+      <Filter>ヘッダー ファイル\system\chrono</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_interface.h">
+      <Filter>ヘッダー ファイル\system\chrono</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_interface.h">
+      <Filter>ヘッダー ファイル\system\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_default.h">
+      <Filter>ヘッダー ファイル\system\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_default.h">
+      <Filter>ヘッダー ファイル\system\locale</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_interface.h">
+      <Filter>ヘッダー ファイル\system\locale</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_info.h">
+      <Filter>ヘッダー ファイル\system\locale</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_default.h">
+      <Filter>ヘッダー ファイル\system\window</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_interface.h">
+      <Filter>ヘッダー ファイル\system\window</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_environment.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_version.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\mgl.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\mgl_application_delegate.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_window.h">
+      <Filter>ヘッダー ファイル\platform\win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_main.h">
+      <Filter>ヘッダー ファイル\platform\win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_device.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_renderer_2d.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_texture_resource.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_matrix4x4.h">
+      <Filter>ヘッダー ファイル\math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\math\mgl_vector4.h">
+      <Filter>ヘッダー ファイル\math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_rectangle_renderer.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_object_renderer.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_sprite_renderer.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initializer_delegate.h">
+      <Filter>ヘッダー ファイル\initialize</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initialize.h">
+      <Filter>ヘッダー ファイル\initialize</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_texture_generator.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_defs.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\initialize\mgl_initializer_win32.h">
+      <Filter>ヘッダー ファイル\initialize</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_texture_generator.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\delegate\mgl_file_delegate_win32.h">
+      <Filter>ヘッダー ファイル\file\delegate</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_wic_texture_loader.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\platform\win32\mgl_win32_com_using.h">
+      <Filter>ヘッダー ファイル\platform\win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\debug\mgl_debug_module_win32.h">
+      <Filter>ヘッダー ファイル\system\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\application\mgl_application_module_win32.h">
+      <Filter>ヘッダー ファイル\system\application</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\window\mgl_window_module_win32.h">
+      <Filter>ヘッダー ファイル\system\window</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\locale\mgl_locale_module_win32.h">
+      <Filter>ヘッダー ファイル\system\locale</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\system\chrono\mgl_chrono_module_win32.h">
+      <Filter>ヘッダー ファイル\system\chrono</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\keyboard\mgl_keyboard_delegate_win32.h">
+      <Filter>ヘッダー ファイル\input\keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\mouse\mgl_mouse_delegate_win32.h">
+      <Filter>ヘッダー ファイル\input\mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate_xinput.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_delegate_directinput.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\renderer\mgl_audio_renderer_xaudio2.h">
+      <Filter>ヘッダー ファイル\audio\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\d3d11\mgl_d3d11_line_renderer.h">
+      <Filter>ヘッダー ファイル\render\d3d11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_option.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_resource.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_storage.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_ascii_font.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format_argument.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_weak_node.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_defs.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_alignment.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_defs.h">
+      <Filter>ヘッダー ファイル\leaderboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_server.h">
+      <Filter>ヘッダー ファイル\leaderboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_server_delegate.h">
+      <Filter>ヘッダー ファイル\leaderboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard.h">
+      <Filter>ヘッダー ファイル\leaderboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\leaderboard\mgl_leaderboard_clipdata.h">
+      <Filter>ヘッダー ファイル\leaderboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_server.h">
+      <Filter>ヘッダー ファイル\achievement</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_server_delegate.h">
+      <Filter>ヘッダー ファイル\achievement</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement.h">
+      <Filter>ヘッダー ファイル\achievement</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\achievement\mgl_achievement_defs.h">
+      <Filter>ヘッダー ファイル\achievement</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_character.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_defs.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_index_converter.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_stream.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_widget.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_chunk_register.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_defs.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_server.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_server_delegate.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\savedata\mgl_savedata_chunk.h">
+      <Filter>ヘッダー ファイル\savedata</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\mgl_renderer_2d_delegate.h">
+      <Filter>ヘッダー ファイル\render</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\random\mgl_random_xorshift.h">
+      <Filter>ヘッダー ファイル\random</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_string.h">
+      <Filter>ヘッダー ファイル\stl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_containers.h">
+      <Filter>ヘッダー ファイル\stl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_memory.h">
+      <Filter>ヘッダー ファイル\stl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_allocator.h">
+      <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_default_allocator.h">
+      <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory.h">
+      <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_fixed_size_allocator.h">
+      <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_converter.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_byte_stream.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\input\gamepad\mgl_gamepad_defs.h">
+      <Filter>ヘッダー ファイル\input\gamepad</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_utility.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color_xterm.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color32.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_sublist.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_defs.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_font_glyph.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\render\font\mgl_indexed_font_resource.h">
+      <Filter>ヘッダー ファイル\render\font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_context.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_default_delegate.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_defs.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_delegate.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\ui\mgl_ui_event_listener.h">
+      <Filter>ヘッダー ファイル\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_path.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\file\mgl_file_path_view.h">
+      <Filter>ヘッダー ファイル\file</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\audio\mgl_audio_source_instance.h">
+      <Filter>ヘッダー ファイル\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list_element.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_thread.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_thread_pool.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_default_task_node.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\text\mgl_text_format_options.h">
+      <Filter>ヘッダー ファイル\text</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\stl\mgl_stl_hash.h">
+      <Filter>ヘッダー ファイル\stl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\containers\mgl_array.h">
+      <Filter>ヘッダー ファイル\common\containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\containers\mgl_array_2d.h">
+      <Filter>ヘッダー ファイル\common\containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_range.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_unique_ptr.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_utility.h">
+      <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

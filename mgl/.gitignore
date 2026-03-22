@@ -1,0 +1,11 @@
+**/.DS_Store
+**/xcuserdata
+**/*.user
+**/*.o
+**/.sconsign.dblite
+**/libmgl.a
+tags
+compile_commands.json
+.idea
+cmake-build-*
+.cache
