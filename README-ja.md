@@ -18,7 +18,7 @@ WindowsおよびAppleプラットフォーム（macOS、iOS/iPadOS、tvOS）は�
 また、入出力を持たないNullプラットフォームでのビルドにも標準で対応しています。
 
 ## ライセンス
-MGLはzlibライセンスの下に頒布されています。 →[LISENSE.md](LISENSE.md)
+MGLはzlibライセンスの下に頒布されています。 →[LISENSE.txt](LISENSE.txt)
 
 ## 外部リンク
 

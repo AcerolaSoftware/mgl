@@ -21,7 +21,7 @@ Since the necessary implementations for the Windows and Apple platforms (macOS, 
 It also supports building for the Null-platform, which has no input or output, as a standard feature.
 
 ## LICENSE
-MGL is distributed under the zlib license. →[LICENSE.md](LICENSE.md)
+MGL is distributed under the zlib license. →[LICENSE.txt](LICENSE.txt)
 
 ## External links
 [MGL Documentation (Japanese Only)](https://acerola-software.jp/mgl-docs/ja/)
