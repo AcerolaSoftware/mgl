@@ -10,8 +10,6 @@
 
 #include <mgl/task/mgl_task_node_list.h>
 
-#include <mgl/system/mgl_system_debug_macro.h>
-
 namespace MGL::Task
 {
 /* ------------------------------------------------------------------------- */
@@ -35,7 +33,7 @@ STL::unique_ptr<NodeList> &NodeList::GetInstanceRef() noexcept
  *  \retval     false       失敗
  */
 /* ------------------------------------------------------------------------- */
-bool NodeList::Initialize(size_t capacity, const InitializeDescriptor &descriptor) noexcept
+bool NodeList::Initialize(uint32_t capacity, const InitializeDescriptor &descriptor) noexcept
 {
     // 引数チェック
     if ((capacity == 0) || (descriptor.stageSettings.empty()))
@@ -50,7 +48,7 @@ bool NodeList::Initialize(size_t capacity, const InitializeDescriptor &descripto
 
     // リストを初期化
     _freeTopElement.next = &_nodeElements[0];
-    for (size_t i = 0; i < _capacity; i++)
+    for (uint32_t i = 0; i < _capacity; i++)
     {
         if (i < (_capacity - 1))
         {
@@ -85,17 +83,29 @@ bool NodeList::Initialize(size_t capacity, const InitializeDescriptor &descripto
 /*!
  *  \brief      ノードの追加
  *  \param[in]  addNode     追加するノード
- *  \return     追加に成功した場合はリスト上のインデックス．失敗した場合は範囲外のインデックス
+ *  \return     インスタンス情報。追加に失敗した場合は無効なインスタンス情報。
  */
 /* ------------------------------------------------------------------------- */
-size_t NodeList::Add(STL::unique_ptr<Node> addNode) noexcept
+InstanceInfo NodeList::Add(STL::unique_ptr<Node> addNode) noexcept
 {
     const std::scoped_lock lock(_mutex);
 
     // 空きノードが無ければ失敗
     if (_freeTopElement.next == nullptr)
     {
-        return _capacity;
+        return {};
+    }
+
+    // 対応するサブリストを取得
+    const auto identifier = addNode->GetIdentifier();
+    auto *subList = GetSubList(identifier);
+    if (subList == nullptr)
+    {
+        subList = CreateSubList(identifier);
+        if (subList == nullptr)
+        {
+            return {};
+        }
     }
 
     // 追加するノードの要素を準備
@@ -103,27 +113,13 @@ size_t NodeList::Add(STL::unique_ptr<Node> addNode) noexcept
     addElement->node = std::move(addNode);
     _freeTopElement.next = addElement->next;
 
-    // 対応するサブリストを取得
-    auto *subList = GetSubList(addElement->node->GetIdentifier());
-    if (subList == nullptr)
-    {
-        subList = CreateSubList(addElement->node->GetIdentifier());
-        if (subList == nullptr)
-        {
-            return _capacity;
-        }
-    }
-
     // サブリストにノードの要素を追加
     subList->AddNodeListElement(addElement);
 
-    // ユニークIDの設定
-    addElement->uniqueID = _currentUniqueId++;
-
     // 初期化処理の呼び出し
-    addElement->node->OnInitialize();
+    addElement->node->Initialize(_currentSerialNumber++, addElement->arrayIndex);
 
-    return addElement->arrayIndex;
+    return addElement->node->GetInstanceInfo();
 }
 
 /* ------------------------------------------------------------------------- */
@@ -277,7 +273,6 @@ size_t NodeList::GetCount(Identifier identifier) const noexcept
     return 0;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      リストの要素を取得
@@ -294,7 +289,6 @@ const NodeListElement *NodeList::GetElement(size_t index) const noexcept
 
     return &_nodeElements[index];
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -313,7 +307,6 @@ const NodeListElement *NodeList::GetElement(const Node *node) noexcept
 
     return subList->GetElement(node);
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -335,7 +328,6 @@ void NodeList::GetNodeArray(STL::vector<WeakNode> &weakNodeArray, Identifier ide
     }
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      タスクへのイベント通知
@@ -350,7 +342,6 @@ void NodeList::NotifyEvent(EventIdentifier eventIdentifier, void *argument) noex
         subList->NotifyEvent(eventIdentifier, argument);
     }
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -367,7 +358,6 @@ void NodeList::NotifyEvent(Identifier identifier, EventIdentifier eventIdentifie
         subList->NotifyEvent(eventIdentifier, argument);
     }
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!

@@ -11,14 +11,12 @@
 #ifndef INCGUARD_MGL_UI_EVENT_DEFAULT_DELEGATE_H_1689319769
 #define INCGUARD_MGL_UI_EVENT_DEFAULT_DELEGATE_H_1689319769
 
-#include <mgl/math/mgl_rectangle.h>
 #include <mgl/stl/mgl_stl_containers.h>
 #include <mgl/ui/mgl_ui_event_delegate.h>
 #include <mgl/ui/mgl_ui_input_scope.h>
 
 namespace MGL::UI
 {
-
 //! UIイベントのデフォルトデリゲート
 class DefaultEventDelegate : public EventDelegate
 {
@@ -36,7 +34,7 @@ public:
      *  \param[in]  eventID     フォーカスするイベントID
      */
     /* ------------------------------------------------------------------------- */
-    constexpr void FocusRequests(EventID eventID) noexcept
+    constexpr void RequestFocus(EventID eventID) noexcept
     {
         _focusRequestID = eventID;
     }

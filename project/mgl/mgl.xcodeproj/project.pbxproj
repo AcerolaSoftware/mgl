@@ -717,6 +717,12 @@
 		2EBE5E4F281C2D8C005D504D /* mgl_stl_containers.h in Headers */ = {isa = PBXBuildFile; fileRef = 2EBE5E4E281C2D8C005D504D /* mgl_stl_containers.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2EBE5E50281C2D8C005D504D /* mgl_stl_containers.h in Headers */ = {isa = PBXBuildFile; fileRef = 2EBE5E4E281C2D8C005D504D /* mgl_stl_containers.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2EBE5E51281C2D8C005D504D /* mgl_stl_containers.h in Headers */ = {isa = PBXBuildFile; fileRef = 2EBE5E4E281C2D8C005D504D /* mgl_stl_containers.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2EC187122F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187102F9A559F00828489 /* mgl_task_focus_stack.cc */; };
+		2EC187132F9A559F00828489 /* mgl_task_node.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187112F9A559F00828489 /* mgl_task_node.cc */; };
+		2EC187142F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187102F9A559F00828489 /* mgl_task_focus_stack.cc */; };
+		2EC187152F9A559F00828489 /* mgl_task_node.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187112F9A559F00828489 /* mgl_task_node.cc */; };
+		2EC187162F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187102F9A559F00828489 /* mgl_task_focus_stack.cc */; };
+		2EC187172F9A559F00828489 /* mgl_task_node.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2EC187112F9A559F00828489 /* mgl_task_node.cc */; };
 		2ECB042328F4E8EB007BF062 /* mgl_touch_settings.h in Headers */ = {isa = PBXBuildFile; fileRef = 2ECB042228F4E8EB007BF062 /* mgl_touch_settings.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2ECB042428F4E8EB007BF062 /* mgl_touch_settings.h in Headers */ = {isa = PBXBuildFile; fileRef = 2ECB042228F4E8EB007BF062 /* mgl_touch_settings.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2ECB042528F4E8EB007BF062 /* mgl_touch_settings.h in Headers */ = {isa = PBXBuildFile; fileRef = 2ECB042228F4E8EB007BF062 /* mgl_touch_settings.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -1257,6 +1263,8 @@
 		2EBE5E36281C045E005D504D /* mgl_memory_allocator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_memory_allocator.h; sourceTree = "<group>"; };
 		2EBE5E4A281C2CF1005D504D /* mgl_stl_memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_stl_memory.h; sourceTree = "<group>"; };
 		2EBE5E4E281C2D8C005D504D /* mgl_stl_containers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_stl_containers.h; sourceTree = "<group>"; };
+		2EC187102F9A559F00828489 /* mgl_task_focus_stack.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_task_focus_stack.cc; sourceTree = "<group>"; };
+		2EC187112F9A559F00828489 /* mgl_task_node.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_task_node.cc; sourceTree = "<group>"; };
 		2ECB042228F4E8EB007BF062 /* mgl_touch_settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_touch_settings.h; sourceTree = "<group>"; };
 		2ECB1A6C25DFBA1C004C48F4 /* mgl_window_module_default.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_window_module_default.h; sourceTree = "<group>"; };
 		2ECB1A7725E0F131004C48F4 /* mgl_system_window.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_system_window.h; sourceTree = "<group>"; };
@@ -1711,12 +1719,14 @@
 		2E5B5DB8266621BE008801DA /* task */ = {
 			isa = PBXGroup;
 			children = (
-				2E96F8B02AF533BB00545D06 /* mgl_task_thread.cc */,
-				2E96F8AC2AF52D2800545D06 /* mgl_task_thread_pool.cc */,
+				2E5B5DD126687E62008801DA /* mgl_task.cc */,
+				2EC187102F9A559F00828489 /* mgl_task_focus_stack.cc */,
+				2EC187112F9A559F00828489 /* mgl_task_node.cc */,
 				2E5B5DBD26674CDA008801DA /* mgl_task_node_list.cc */,
 				2EED26E229D581E30025E2AD /* mgl_task_node_sublist.cc */,
+				2E96F8B02AF533BB00545D06 /* mgl_task_thread.cc */,
+				2E96F8AC2AF52D2800545D06 /* mgl_task_thread_pool.cc */,
 				2E5B5DC526686FFD008801DA /* mgl_task_weak_node.cc */,
-				2E5B5DD126687E62008801DA /* mgl_task.cc */,
 			);
 			path = task;
 			sourceTree = "<group>";
@@ -3165,7 +3175,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					2EBE394925723DCF0002A91E = {
 						CreatedOnToolsVersion = 12.2;
@@ -3297,6 +3307,8 @@
 				2EBE3B1E257294D20002A91E /* rectangle_shader.metal in Sources */,
 				2ECB1B3225E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5EB286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
+				2EC187162F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
+				2EC187172F9A559F00828489 /* mgl_task_node.cc in Sources */,
 				2E3F389925C4EC2600365654 /* mgl_audio_wave_stream_voice.cc in Sources */,
 				2E6C3EF625BFAB69009AC3F0 /* mgl_audio_sampletype_convert.cc in Sources */,
 				2E09A4C725EA4F5E00DC5041 /* mgl_file_delegate_posix.cc in Sources */,
@@ -3414,6 +3426,8 @@
 				2EBE3AE3257293C40002A91E /* mgl_apple_metal_view_controller.mm in Sources */,
 				2ECB1B3325E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5EC286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
+				2EC187142F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
+				2EC187152F9A559F00828489 /* mgl_task_node.cc in Sources */,
 				2E3F389A25C4EC2600365654 /* mgl_audio_wave_stream_voice.cc in Sources */,
 				2E6C3EF725BFAB69009AC3F0 /* mgl_audio_sampletype_convert.cc in Sources */,
 				2E09A4C825EA4F5E00DC5041 /* mgl_file_delegate_posix.cc in Sources */,
@@ -3531,6 +3545,8 @@
 				2EBE3AE4257293C40002A91E /* mgl_apple_metal_view_controller.mm in Sources */,
 				2ECB1B3425E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5ED286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
+				2EC187122F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
+				2EC187132F9A559F00828489 /* mgl_task_node.cc in Sources */,
 				2E3F389B25C4EC2600365654 /* mgl_audio_wave_stream_voice.cc in Sources */,
 				2E6C3EF825BFAB69009AC3F0 /* mgl_audio_sampletype_convert.cc in Sources */,
 				2E09A4C925EA4F5E00DC5041 /* mgl_file_delegate_posix.cc in Sources */,
@@ -3689,7 +3705,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
@@ -3723,7 +3739,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -3781,7 +3797,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
@@ -3809,7 +3825,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -3866,7 +3882,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3898,7 +3914,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -3957,7 +3973,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3983,7 +3999,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -4042,7 +4058,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4073,7 +4089,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -4133,7 +4149,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.16;
+				CURRENT_PROJECT_VERSION = 1.1.17;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4158,7 +4174,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.16;
+				MARKETING_VERSION = 1.1.17;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;

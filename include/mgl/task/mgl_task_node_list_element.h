@@ -17,11 +17,10 @@ namespace MGL::Task
 //! ノードの要素
 struct NodeListElement
 {
-    STL::unique_ptr<Node> node{nullptr};                     //!< このノード
-    NodeListElement *next{nullptr};                          //!< 次のノード
-    NodeListElement *previous{nullptr};                      //!< 前のノード
-    UniqueIdentifier uniqueID{UniqueIdentifier::Invalid};    //!< ユニークID
-    size_t arrayIndex{0};                                    //!< 配列上のインデックス
+    STL::unique_ptr<Node> node{nullptr};    //!< このノード
+    NodeListElement *next{nullptr};         //!< 次のノード
+    NodeListElement *previous{nullptr};     //!< 前のノード
+    uint32_t arrayIndex{0};                 //!< 配列上のインデックス
 };
 }    // namespace MGL::Task
 

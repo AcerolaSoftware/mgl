@@ -98,6 +98,8 @@
     <ClCompile Include="..\..\..\..\src\system\mgl_system_module_set.cc" />
     <ClCompile Include="..\..\..\..\src\system\window\mgl_window_module_win32.cc" />
     <ClCompile Include="..\..\..\..\src\task\mgl_task.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_focus_stack.cc" />
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node.cc" />
     <ClCompile Include="..\..\..\..\src\task\mgl_task_node_list.cc" />
     <ClCompile Include="..\..\..\..\src\task\mgl_task_node_sublist.cc" />
     <ClCompile Include="..\..\..\..\src\task\mgl_task_thread.cc" />
@@ -285,6 +287,8 @@
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task.h" />
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_default_task_node.h" />
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_defs.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_focus_stack.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_instance_info.h" />
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node.h" />
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list.h" />
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_node_list_element.h" />

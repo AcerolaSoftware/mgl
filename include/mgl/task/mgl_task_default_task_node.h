@@ -11,8 +11,6 @@
 #ifndef INCGUARD_MGL_TASK_DEFAULT_TASK_NODE_H_1622707431
 #define INCGUARD_MGL_TASK_DEFAULT_TASK_NODE_H_1622707431
 
-#include <type_traits>
-
 #include <mgl/task/mgl_task_node.h>
 
 namespace MGL::Task
@@ -62,6 +60,7 @@ public:
 
     ~DefaultTaskNode() noexcept override = default;
 
+protected:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      実行時の処理
@@ -84,7 +83,6 @@ public:
         }
     }
 
-protected:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      更新処理

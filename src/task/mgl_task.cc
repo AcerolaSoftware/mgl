@@ -21,7 +21,7 @@ namespace MGL::Task
  *  \retval     false           失敗
  */
 /* ------------------------------------------------------------------------- */
-bool Initialize(size_t capacity, const InitializeDescriptor &descriptor) noexcept
+bool Initialize(uint32_t capacity, const InitializeDescriptor &descriptor) noexcept
 {
     if (NodeList::HasInstance())
     {

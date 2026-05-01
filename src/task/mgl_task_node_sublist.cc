@@ -91,12 +91,13 @@ void NodeSubList::ExecuteAndRemove(ExecuteStage stage, NodeListElement *freeTop)
         // 削除要求がなければ実行
         if (!current->node->IsRequestedKill())
         {
-            current->node->OnExecute(stage);
+            current->node->Execute(stage);
         }
 
         // 削除要求があれば削除
         if (current->node->IsRequestedKill())
         {
+            current->node->Unfocus();
             Remove(current, freeTop);
         }
 
@@ -132,7 +133,7 @@ void NodeSubList::ParallelExecute(ExecuteStage stage, ThreadPool &threadPool) no
             // 同期実行
             else
             {
-                current->node->OnExecute(stage);
+                current->node->Execute(stage);
             }
         }
 
@@ -156,6 +157,7 @@ void NodeSubList::Remove(NodeListElement *freeTop) noexcept
         // 削除要求があれば削除
         if (current->node->IsRequestedKill())
         {
+            current->node->Unfocus();
             Remove(current, freeTop);
         }
 
@@ -174,7 +176,7 @@ uint32_t NodeSubList::Kill(ResideLevel resideLevel) noexcept
 {
     uint32_t count = 0;
 
-    ForEach([&](NodeListElement &element)
+    ForEach([&](const NodeListElement &element)
     {
         if (element.node->GetResideLevel() <= resideLevel)
         {
@@ -199,7 +201,7 @@ const NodeListElement *NodeSubList::GetElement(const Node *node) noexcept
 {
     const NodeListElement *foundElement = nullptr;
 
-    ForEach([&](NodeListElement &element)
+    ForEach([&](const NodeListElement &element)
     {
         if (element.node.get() == node)
         {
@@ -221,7 +223,7 @@ const NodeListElement *NodeSubList::GetElement(const Node *node) noexcept
 /* ------------------------------------------------------------------------- */
 void NodeSubList::GetNodeArray(STL::vector<WeakNode> &weakNodeArray) noexcept
 {
-    ForEach([&](NodeListElement &element)
+    ForEach([&](const NodeListElement &element)
     {
         weakNodeArray.emplace_back(element.node.get());
         return true;
@@ -237,7 +239,7 @@ void NodeSubList::GetNodeArray(STL::vector<WeakNode> &weakNodeArray) noexcept
 /* ------------------------------------------------------------------------- */
 void NodeSubList::NotifyEvent(EventIdentifier eventIdentifier, void *argument) noexcept
 {
-    ForEach([&](NodeListElement &element)
+    ForEach([&](const NodeListElement &element)
     {
         element.node->NotifyEvent(eventIdentifier, argument);
         return true;
@@ -254,7 +256,6 @@ void NodeSubList::NotifyEvent(EventIdentifier eventIdentifier, void *argument) n
 void NodeSubList::Remove(NodeListElement *element, NodeListElement *freeTop) noexcept
 {
     element->node.reset();
-    element->uniqueID = UniqueIdentifier::Invalid;
 
     // タスクが最後の1つであればアクティブタスクの先頭と末尾をnullptrにする
     if ((element->next == nullptr) && (element->previous == nullptr))

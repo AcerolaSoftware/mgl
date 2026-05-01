@@ -47,6 +47,7 @@
 #include <mgl/system/mgl_system_module_set.h>
 #include <mgl/system/mgl_system_window.h>
 #include <mgl/task/mgl_task.h>
+#include <mgl/task/mgl_task_default_task_node.h>
 #include <mgl/text/mgl_text.h>
 #include <mgl/ui/mgl_ui_event.h>
 #include <mgl/ui/mgl_ui_event_default_delegate.h>

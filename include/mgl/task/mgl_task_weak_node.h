@@ -19,18 +19,52 @@ namespace MGL::Task
 class WeakNode
 {
 public:
+    constexpr WeakNode() noexcept = default;
+
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      コンストラクタ
+     *  \param[in]  node    弱参照に設定するタスクノード
      */
     /* ------------------------------------------------------------------------- */
-    constexpr WeakNode() noexcept = default;
+    explicit constexpr WeakNode(const Node *node) noexcept
+        : WeakNode(GetInstanceInfo(node))
+    {
+    }
 
-    WeakNode(size_t listIndex) noexcept;
-    WeakNode(const Node *node) noexcept;
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      コンストラクタ
+     *  \param[in]  instanceInfo    弱参照に設定するタスクノードのインスタンス情報
+     */
+    /* ------------------------------------------------------------------------- */
+    explicit constexpr WeakNode(const InstanceInfo &instanceInfo) noexcept
+        : _instanceInfo(instanceInfo)
+    {
+    }
 
-    bool Set(size_t listIndex) noexcept;
-    bool Set(const Node *node) noexcept;
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      参照先のタスクノードの設定
+     *  \param[in]  node    参照するタスクノード
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr void Set(const Node *node) noexcept
+    {
+        Set(GetInstanceInfo(node));
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      参照先のタスクノードの設定
+     *  \param[in]  instanceInfo    参照するタスクノードのインスタンス情報
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr void Set(const InstanceInfo &instanceInfo) noexcept
+    {
+        _instanceInfo = instanceInfo;
+    }
+
     [[nodiscard]] Node *Get() const noexcept;
 
     /* ------------------------------------------------------------------------- */
@@ -80,7 +114,7 @@ public:
      *      テンプレート引数のidentifierを省略することでそちらを参照する．
      */
     /* ------------------------------------------------------------------------- */
-    template <class T, Identifier identifier = Identifier(T::kTaskIdentifier)>
+    template <class T, Identifier identifier = static_cast<Identifier>(T::kTaskIdentifier)>
     [[nodiscard]] T *Get() const noexcept
     {
         if (auto *node = Get(); node != nullptr)
@@ -105,7 +139,7 @@ public:
      */
     /* ------------------------------------------------------------------------- */
     template <typename EventIDType>
-    bool NotifyEvent(EventIDType event, void *argument) noexcept
+    bool NotifyEvent(EventIDType event, void *argument) const noexcept
     {
         if (auto *node = Get(); node != nullptr)
         {
@@ -139,9 +173,18 @@ public:
     }
 
 private:
-    size_t _listIndex{0};
-    Identifier _identifier{0};
-    UniqueIdentifier _uniqueID{UniqueIdentifier::Invalid};
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      ノードからインスタンス情報を取得
+     *  \return     インスタンス情報
+     */
+    /* ------------------------------------------------------------------------- */
+    static constexpr InstanceInfo GetInstanceInfo(const Node *node)
+    {
+        return node != nullptr ? node->GetInstanceInfo() : InstanceInfo();
+    }
+
+    InstanceInfo _instanceInfo;
 };
 
 };    // namespace MGL::Task

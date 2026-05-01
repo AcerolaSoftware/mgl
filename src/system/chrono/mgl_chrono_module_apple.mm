@@ -78,7 +78,7 @@ float AppleChronoModule::TicksToNanoseconds(TickTime tickTime) const noexcept
     mach_timebase_info_data_t base;
     mach_timebase_info(&base);
 
-    return tickTime * (base.numer / base.denom);
+    return static_cast<float>(tickTime) * (static_cast<float>(base.numer) / static_cast<float>(base.denom));
 }
 
 }    // namespace MGL::System

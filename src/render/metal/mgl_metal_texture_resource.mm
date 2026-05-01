@@ -301,7 +301,7 @@ Vector2 TextureResource::GetSize() const noexcept
         return Vector2(0.0f, 0.0f);
     }
     
-    return Vector2(texture.width, texture.height);
+    return Vector2(static_cast<float>(texture.width), static_cast<float>(texture.height));
 }
 
 

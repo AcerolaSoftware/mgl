@@ -16,120 +16,39 @@ namespace MGL::Task
 {
 /* ------------------------------------------------------------------------- */
 /*!
- *  \brief      コンストラクタ
- *  \param[in]  listIndex   ノードリスト上のインデックス
- */
-/* ------------------------------------------------------------------------- */
-WeakNode::WeakNode(size_t listIndex) noexcept
-    : WeakNode()
-{
-    Set(listIndex);
-}
-
-
-/* ------------------------------------------------------------------------- */
-/*!
- *  \brief      コンストラクタ
- *  \param[in]  node   タスクノード
- */
-/* ------------------------------------------------------------------------- */
-WeakNode::WeakNode(const Node *node) noexcept
-    : WeakNode()
-{
-    Set(node);
-}
-
-
-/* ------------------------------------------------------------------------- */
-/*!
- *  \brief      ノードの設定
- *  \param[in]  listIndex   ノードリスト上のインデックス
- *  \retval     true        成功
- *  \retval     false       失敗
- */
-/* ------------------------------------------------------------------------- */
-bool WeakNode::Set(size_t listIndex) noexcept
-{
-    const auto *nodeElement = NodeList::GetInstance().GetElement(listIndex);
-    if (nodeElement != nullptr)
-    {
-        if (nodeElement->uniqueID != UniqueIdentifier::Invalid)
-        {
-            _listIndex = listIndex;
-            _identifier = nodeElement->node->GetIdentifier();
-            _uniqueID = nodeElement->uniqueID;
-
-            return true;
-        }
-    }
-
-    _listIndex = 0;
-    _identifier = Identifier{0};
-    _uniqueID = UniqueIdentifier::Invalid;
-
-    return false;
-}
-
-
-/* ------------------------------------------------------------------------- */
-/*!
- *  \brief      ノードの設定
- *  \param[in]  node    タスクノード
- *  \retval     true    成功
- *  \retval     false   失敗
- */
-/* ------------------------------------------------------------------------- */
-bool WeakNode::Set(const Node *node) noexcept
-{
-    const auto *nodeElement = NodeList::GetInstance().GetElement(node);
-    if (nodeElement != nullptr)
-    {
-        if (nodeElement->uniqueID != UniqueIdentifier::Invalid)
-        {
-            _listIndex = nodeElement->arrayIndex;
-            _identifier = nodeElement->node->GetIdentifier();
-            _uniqueID = nodeElement->uniqueID;
-
-            return true;
-        }
-    }
-
-    _listIndex = 0;
-    _identifier = Identifier{0};
-    _uniqueID = UniqueIdentifier::Invalid;
-
-    return false;
-}
-
-
-/* ------------------------------------------------------------------------- */
-/*!
  *  \brief      ノードの取得
  *  \return     参照先のタスクノード．既に寿命が切れている場合はnullptr
  */
 /* ------------------------------------------------------------------------- */
 Node *WeakNode::Get() const noexcept
 {
-    if (_uniqueID == UniqueIdentifier::Invalid)
+    // 保持しているインスタンス情報が無効であれば失敗
+    if (!_instanceInfo.IsValid())
     {
         return nullptr;
     }
 
-    const auto *nodeElement = NodeList::GetInstance().GetElement(_listIndex);
+    // インデックスからノードの要素を取得
+    const auto *nodeElement = NodeList::GetInstance().GetElement(_instanceInfo.arrayIndex);
     if (nodeElement == nullptr)
     {
         return nullptr;
     }
 
-    if (nodeElement->uniqueID == _uniqueID)
+    // ノードが保持するインスタンス情報を取得
+    const auto &instanceInfo = nodeElement->node->GetInstanceInfo();
+    if (!instanceInfo.IsValid())
     {
-        if (nodeElement->node->GetIdentifier() == _identifier)
-        {
-            return nodeElement->node.get();
-        }
+        return nullptr;
     }
 
-    return nullptr;
+    // ノードのインスタンス情報と一致していなければ失敗
+    if (_instanceInfo != instanceInfo)
+    {
+        return nullptr;
+    }
+
+    return nodeElement->node.get();
 }
 };    // namespace MGL::Task
 

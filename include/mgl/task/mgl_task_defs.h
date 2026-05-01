@@ -11,7 +11,6 @@
 #ifndef INCGUARD_MGL_TASK_DEFS_H_1622685164
 #define INCGUARD_MGL_TASK_DEFS_H_1622685164
 
-#include <cstddef>
 #include <cstdint>
 #include <type_traits>
 
@@ -23,34 +22,34 @@ namespace MGL::Task
 //! タスクの種類を表す型
 using Identifier = uint32_t;
 
-//! タスクのユニークIDを表す型
-enum class UniqueIdentifier : uint64_t
+//! タスクのシリアル番号
+enum class SerialNumber : uint64_t
 {
-    Invalid = 0,                                                        //!< 無効値
-    Start = 1,                                                          //!< 開始
-    End = ~static_cast<std::underlying_type_t<UniqueIdentifier>>(0),    //!< 終了
+    Invalid = 0,                                                    //!< 無効値
+    Start = 1,                                                      //!< 開始
+    End = ~static_cast<std::underlying_type_t<SerialNumber>>(0),    //!< 終了
 };
 
 //! ユニークIDのプリインクリメントのオーバーロード
-constexpr UniqueIdentifier operator++(UniqueIdentifier &rhs) noexcept
+constexpr SerialNumber operator++(SerialNumber &rhs) noexcept
 {
-    rhs = UniqueIdentifier{static_cast<std::underlying_type_t<UniqueIdentifier>>(rhs) + 1};
-    if (rhs >= UniqueIdentifier::End)
+    rhs = SerialNumber{static_cast<std::underlying_type_t<SerialNumber>>(rhs) + 1};
+    if (rhs >= SerialNumber::End)
     {
-        rhs = UniqueIdentifier::Start;
+        rhs = SerialNumber::Start;
     }
 
     return rhs;
 }
 
 //! ユニークIDのポストインクリメントのオーバーロード
-constexpr UniqueIdentifier operator++(UniqueIdentifier &rhs, int) noexcept
+constexpr SerialNumber operator++(SerialNumber &rhs, int) noexcept
 {
-    auto ret = rhs;
-    rhs = UniqueIdentifier{static_cast<std::underlying_type_t<UniqueIdentifier>>(rhs) + 1};
-    if (rhs >= UniqueIdentifier::End)
+    const auto ret = rhs;
+    rhs = SerialNumber{static_cast<std::underlying_type_t<SerialNumber>>(rhs) + 1};
+    if (rhs >= SerialNumber::End)
     {
-        rhs = UniqueIdentifier::Start;
+        rhs = SerialNumber::Start;
     }
 
     return ret;

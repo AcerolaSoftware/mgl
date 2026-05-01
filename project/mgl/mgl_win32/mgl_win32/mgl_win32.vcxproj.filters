@@ -495,6 +495,12 @@
     <ClCompile Include="..\..\..\..\src\task\mgl_task_thread_pool.cc">
       <Filter>ソース ファイル\task</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_focus_stack.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\task\mgl_task_node.cc">
+      <Filter>ソース ファイル\task</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\include\mgl\audio\renderer\mgl_audio_renderer.h">
@@ -1078,6 +1084,12 @@
     </ClInclude>
     <ClInclude Include="..\..\..\..\include\mgl\memory\mgl_memory_utility.h">
       <Filter>ヘッダー ファイル\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_focus_stack.h">
+      <Filter>ヘッダー ファイル\task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_instance_info.h">
+      <Filter>ヘッダー ファイル\task</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

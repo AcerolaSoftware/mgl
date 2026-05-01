@@ -21,7 +21,7 @@
 // Note: マクロのバージョン情報はプリプロセッサが判別するためのものなので列挙型にできない。
 #define MGL_MAJOR_VERSION 1     //!< メジャーバージョン
 #define MGL_MINOR_VERSION 1     //!< マイナーバージョン
-#define MGL_PATCH_VERSION 16    //!< パッチバージョン
+#define MGL_PATCH_VERSION 17    //!< パッチバージョン
 // NOLINTEND(modernize-macro-to-enum)
 
 //! 現在のMGLのバージョンを表すマクロ

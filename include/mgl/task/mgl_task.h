@@ -12,13 +12,12 @@
 #define INCGUARD_MGL_TASK_H_1622688410
 
 #include <mgl/mgl_environment.h>
-#include <mgl/task/mgl_task_default_task_node.h>
 #include <mgl/task/mgl_task_node_list.h>
 #include <mgl/task/mgl_task_weak_node.h>
 
 namespace MGL::Task
 {
-bool Initialize(size_t capacity, const InitializeDescriptor &descriptor) noexcept;
+bool Initialize(uint32_t capacity, const InitializeDescriptor &descriptor) noexcept;
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -37,9 +36,9 @@ constexpr WeakNode Create(Args... args) noexcept
         return {};
     }
 
-    auto index = nodeList.Add(STL::make_unique<TaskClass>(args...));
+    const auto instanceInfo = nodeList.Add(STL::make_unique<TaskClass>(args...));
 
-    return WeakNode(index);
+    return WeakNode(instanceInfo);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -76,7 +75,7 @@ inline size_t Kill(ResideLevel resideLevel = ResideLevel::NoResident) noexcept
 template <typename TaskIDType>
 inline size_t Kill(TaskIDType identifier, ResideLevel resideLevel = ResideLevel::NoResident) noexcept
 {
-    return NodeList::GetInstance().Kill(Identifier(identifier), resideLevel);
+    return NodeList::GetInstance().Kill(static_cast<Identifier>(identifier), resideLevel);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -128,7 +127,7 @@ STL::vector<WeakNode> Find(TaskIDType identifier) noexcept
 {
     STL::vector<WeakNode> result;
 
-    NodeList::GetInstance().GetNodeArray(result, Identifier(identifier));
+    NodeList::GetInstance().GetNodeArray(result, static_cast<Identifier>(identifier));
 
     return result;
 }
@@ -144,7 +143,7 @@ STL::vector<WeakNode> Find(TaskIDType identifier) noexcept
 template <typename EventIDType>
 inline void NotifyEvent(EventIDType eventID, void *argument = nullptr) noexcept
 {
-    NodeList::GetInstance().NotifyEvent(EventIdentifier(eventID), argument);
+    NodeList::GetInstance().NotifyEvent(static_cast<EventIdentifier>(eventID), argument);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -160,7 +159,10 @@ inline void NotifyEvent(EventIDType eventID, void *argument = nullptr) noexcept
 template <typename TaskIDType, typename EventIDType>
 inline void NotifyEvent(TaskIDType identifier, EventIDType eventID, void *argument = nullptr) noexcept
 {
-    NodeList::GetInstance().NotifyEvent(Identifier(identifier), EventIdentifier(eventID), argument);
+    NodeList::GetInstance().NotifyEvent(
+        static_cast<Identifier>(identifier),
+        static_cast<EventIdentifier>(eventID),
+        argument);
 }
 
 }    // namespace MGL::Task

@@ -356,7 +356,7 @@ EventResult DefaultEventDelegate::UpdateMouseEvent(const STL::vector<EventTarget
                 // 左クリックされた場合は決定を送信（フォーカスも自動で行われる）
                 if (mouse.IsTriggered(Input::MouseButton::Left))
                 {
-                    return {EventType::Decide, target.widget->GetEventIdentifier()};
+                    return {EventType::Decide, target.widget->GetEventID()};
                 }
                 // 単にカーソルがウィジットの上に乗っているだけであればフォーカス
                 else
@@ -367,13 +367,13 @@ EventResult DefaultEventDelegate::UpdateMouseEvent(const STL::vector<EventTarget
                         return {};
                     }
 
-                    return {EventType::Focus, target.widget->GetEventIdentifier()};
+                    return {EventType::Focus, target.widget->GetEventID()};
                 }
             }
             // ウィジットがフォーカス中でカーソルが範囲外に出た場合はフォーカス解除
             else if (target.widget->GetEventState() == EventState::Focusing)
             {
-                result = EventResult(EventType::Unfocus, target.widget->GetEventIdentifier());
+                result = EventResult(EventType::Unfocus, target.widget->GetEventID());
             }
         }
     }
@@ -425,7 +425,7 @@ EventResult DefaultEventDelegate::UpdateTouchEvent(const STL::vector<EventTarget
                     // ウィジットの範囲内かをチェック
                     if (target.rectangle.IsEnclosed(position))
                     {
-                        return {EventType::Focus, widget->GetEventIdentifier(), 0, touch.GetTouchID()};
+                        return {EventType::Focus, widget->GetEventID(), 0, touch.GetTouchID()};
                     }
                 }
             }
@@ -439,7 +439,7 @@ EventResult DefaultEventDelegate::UpdateTouchEvent(const STL::vector<EventTarget
             const auto *widget = target.widget;
 
             // フォーカス中のウィジットのみを処理
-            if (widget->GetEventIdentifier() == currentFocusID)
+            if (widget->GetEventID() == currentFocusID)
             {
                 // タッチ継続中
                 if (const Input::Touch touch(widget->GetEventTouchID()); touch.IsEnabled())
@@ -463,13 +463,13 @@ EventResult DefaultEventDelegate::UpdateTouchEvent(const STL::vector<EventTarget
                     // タッチ位置が範囲外に出たらフォーカス解除（再度範囲内に入った場合に備えてタッチIDは伝えておく）
                     else
                     {
-                        return {EventType::Unfocus, widget->GetEventIdentifier(), 0, touch.GetTouchID()};
+                        return {EventType::Unfocus, widget->GetEventID(), 0, touch.GetTouchID()};
                     }
                 }
                 // フォーカス継続中にタッチが解除されたら決定
                 else
                 {
-                    return {EventType::DecideAndUnfocus, widget->GetEventIdentifier(), 0, touch.GetTouchID()};
+                    return {EventType::DecideAndUnfocus, widget->GetEventID(), 0, touch.GetTouchID()};
                 }
             }
         }

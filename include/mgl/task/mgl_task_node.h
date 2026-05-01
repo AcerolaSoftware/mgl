@@ -12,6 +12,8 @@
 #define INCGUARD_MGL_TASK_NODE_H_1622533593
 
 #include <mgl/task/mgl_task_defs.h>
+#include <mgl/task/mgl_task_focus_stack.h>
+#include <mgl/task/mgl_task_instance_info.h>
 
 namespace MGL::Task
 {
@@ -25,9 +27,9 @@ public:
      *  \param[in]  identifier  タスクノードのID
      */
     /* ------------------------------------------------------------------------- */
-    constexpr Node(Identifier identifier) noexcept
-        : _identifier(identifier)
+    explicit constexpr Node(Identifier identifier) noexcept
     {
+        _instanceInfo.identifier = identifier;
     }
 
     virtual ~Node() = default;
@@ -40,7 +42,18 @@ public:
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] constexpr Identifier GetIdentifier() const noexcept
     {
-        return _identifier;
+        return _instanceInfo.identifier;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      インスタンス情報を取得
+     *  \return     インスタンス情報
+     */
+    /* ------------------------------------------------------------------------- */
+    [[nodiscard]] constexpr const InstanceInfo &GetInstanceInfo() const noexcept
+    {
+        return _instanceInfo;
     }
 
     /* ------------------------------------------------------------------------- */
@@ -111,7 +124,7 @@ public:
     constexpr void SetAsynchronous(bool isEnabled, TaskIDType barrierIdentifier = TaskIDType()) noexcept
     {
         _isAsynchronous = isEnabled;
-        _barrierIdentifier = Identifier(barrierIdentifier);
+        _barrierIdentifier = static_cast<Identifier>(barrierIdentifier);
     }
 
     /* ------------------------------------------------------------------------- */
@@ -134,7 +147,7 @@ public:
     template <typename TaskIDType = Identifier>
     [[nodiscard]] constexpr TaskIDType GetBarrierIdentifier() const noexcept
     {
-        return TaskIDType(_barrierIdentifier);
+        return static_cast<TaskIDType>(_barrierIdentifier);
     }
 
     /* ------------------------------------------------------------------------- */
@@ -146,16 +159,7 @@ public:
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] constexpr bool IsEnabledBarrier() const noexcept
     {
-        return _barrierIdentifier > _identifier;
-    }
-
-    /* ------------------------------------------------------------------------- */
-    /*!
-     *  \brief      タスク生成時に呼び出される関数
-     */
-    /* ------------------------------------------------------------------------- */
-    virtual void OnInitialize() noexcept
-    {
+        return _barrierIdentifier > _instanceInfo.identifier;
     }
 
     /* ------------------------------------------------------------------------- */
@@ -169,7 +173,25 @@ public:
     template <typename EventIDType>
     void NotifyEvent(EventIDType event, void *argument) noexcept
     {
-        OnReceiveTaskEvent(EventIdentifier(event), argument);
+        OnReceiveTaskEvent(static_cast<EventIdentifier>(event), argument);
+    }
+
+    void Initialize(SerialNumber serialNumber, uint32_t arrayIndex) noexcept;
+    void Execute(ExecuteStage stage) noexcept;
+
+    void Focus() const noexcept;
+    void Unfocus() const noexcept;
+    [[nodiscard]] bool RewindFocus() const noexcept;
+    [[nodiscard]] FocusStatus GetFocusStatus() const noexcept;
+
+protected:
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      タスク生成時に呼び出される関数
+     */
+    /* ------------------------------------------------------------------------- */
+    virtual void OnInitialize() noexcept
+    {
     }
 
     /* ------------------------------------------------------------------------- */
@@ -180,8 +202,6 @@ public:
     /* ------------------------------------------------------------------------- */
     virtual void OnExecute(ExecuteStage stage) noexcept = 0;
 
-
-protected:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      タスクのイベント受信処理
@@ -196,7 +216,7 @@ protected:
     }
 
 private:
-    Identifier _identifier{0};
+    InstanceInfo _instanceInfo;
     ResideLevel _resideLevel{ResideLevel::NoResident};
     bool _isRequestedKill{false};
     bool _isAsynchronous{false};

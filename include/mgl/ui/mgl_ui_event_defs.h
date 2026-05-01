@@ -37,7 +37,7 @@ enum class EventState : uint8_t
 };
 
 using EventID = int32_t;
-inline constexpr const EventID kInvalidEventID = -1;
+inline constexpr EventID kInvalidEventID = -1;
 
 //! イベント対象の情報
 struct EventTarget
@@ -86,13 +86,13 @@ struct EventResult
 //! イベントによる移動先
 struct EventMoveLink
 {
-    MGL::UI::EventID value{kInvalidEventID};    //!< リンク先のID
+    EventID value{kInvalidEventID};    //!< リンク先のID
     bool isLoop{false};                         //!< ループ移動フラグ
 
     //! bool型へのキャスト
     explicit constexpr operator bool() const noexcept
     {
-        return value != MGL::UI::kInvalidEventID;
+        return value != kInvalidEventID;
     }
 };
 

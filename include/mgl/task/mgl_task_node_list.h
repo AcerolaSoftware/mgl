@@ -14,6 +14,7 @@
 #include <mgl/common/mgl_singleton.h>
 #include <mgl/stl/mgl_stl_containers.h>
 #include <mgl/stl/mgl_stl_memory.h>
+#include <mgl/task/mgl_task_focus_stack.h>
 #include <mgl/task/mgl_task_node_sublist.h>
 #include <mgl/task/mgl_task_thread_pool.h>
 
@@ -25,9 +26,9 @@ class NodeList final : public SharedSingleton<NodeList>
 public:
     static STL::unique_ptr<NodeList> &GetInstanceRef() noexcept;
 
-    bool Initialize(size_t capacity, const InitializeDescriptor &descriptor) noexcept;
+    bool Initialize(uint32_t capacity, const InitializeDescriptor &descriptor) noexcept;
 
-    size_t Add(STL::unique_ptr<Node> addNode) noexcept;
+    InstanceInfo Add(STL::unique_ptr<Node> addNode) noexcept;
 
     void Execute() noexcept;
 
@@ -68,6 +69,17 @@ public:
         return _freeTopElement.next != nullptr;
     }
 
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      フォーカススタックの取得
+     *  \return     フォーカススタック
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr FocusStack &GetFocusStack() noexcept
+    {
+        return _focusStack;
+    }
+
 private:
     [[nodiscard]] NodeSubList *GetSubList(Identifier identifier) const noexcept;
     NodeSubList *CreateSubList(Identifier identifier) noexcept;
@@ -79,9 +91,11 @@ private:
 
     STL::list<STL::unique_ptr<NodeSubList>> _subLists;
 
-    UniqueIdentifier _currentUniqueId{UniqueIdentifier::Start};
+    SerialNumber _currentSerialNumber{SerialNumber::Start};
 
     StageSettingsArray _stageSettingsArray;
+
+    FocusStack _focusStack;
 
     ThreadPool _threadPool;
 };

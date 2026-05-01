@@ -130,7 +130,7 @@ void Thread::Process() noexcept
             const auto *node = _taskNode;
             if (_taskNode != nullptr)
             {
-                _taskNode->OnExecute(_stage);
+                _taskNode->Execute(_stage);
                 _taskNode = nullptr;
             }
             _isExecuting = false;

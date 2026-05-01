@@ -2,7 +2,7 @@
 /* ------------------------------------------------------------------------- */
 /*!
  *  \file       mgl_ui_widget.h
- *  \brief      MGL UIウィジット
+ *  \brief      MGL UIウィジェット
  *  \date       Since: July 5, 2021. 7:59:33 JST.
  *  \author     Acerola
  */
@@ -24,7 +24,15 @@ class EventContext;
 class EventListener;
 class EventDelegate;
 
-//! UIウィジットクラス
+//! 自動レイアウトの種類
+enum class AutoLayout : uint8_t
+{
+    Disable,
+    Vertical,
+    Horizontal,
+};
+
+//! UIウィジェットクラス
 class Widget
 {
 public:
@@ -33,7 +41,7 @@ public:
      *  \brief      コンストラクタ
      */
     /* ------------------------------------------------------------------------- */
-    Widget(uint32_t typeIdentifier) noexcept
+    explicit Widget(uint32_t typeIdentifier) noexcept
         : _typeIdentifier(typeIdentifier)
     {
     }
@@ -57,7 +65,7 @@ public:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      矩形の取得
-     *  \return     このウィジットの矩形
+     *  \return     このウィジェットの矩形
      */
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] virtual Rectangle GetRectangle() const noexcept
@@ -67,11 +75,11 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      ウィジットの種類の識別子を取得
+     *  \brief      ウィジェットの種類の識別子を取得
      *  \return     識別子
      */
     /* ------------------------------------------------------------------------- */
-    [[nodiscard]] constexpr uint32_t GetTypeIdentifier() const noexcept
+    [[nodiscard]] constexpr uint32_t GetTypeID() const noexcept
     {
         return _typeIdentifier;
     }
@@ -81,7 +89,7 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      このウィジットに設定された可視状態のフラグを取得
+     *  \brief      このウィジェットに設定された可視状態のフラグを取得
      *  \return     可視状態のフラグ
      */
     /* ------------------------------------------------------------------------- */
@@ -103,8 +111,8 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      このウィジットに設定された透過値の設定
-     *  \return     このウィジットの透過値
+     *  \brief      このウィジェットに設定された透過値の設定
+     *  \return     このウィジェットの透過値
      */
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] constexpr float GetLocalTransparency() const noexcept
@@ -113,8 +121,6 @@ public:
     }
 
     [[nodiscard]] float GetTransparency() const noexcept;
-
-    [[nodiscard]] Vector2 GetPosition() const noexcept;
 
     /* ------------------------------------------------------------------------- */
     /*!
@@ -134,8 +140,8 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      親ウィジットの取得
-     *  \return     親ウィジット
+     *  \brief      親ウィジェットの取得
+     *  \return     親ウィジェット
      */
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] const Widget *GetParent() const noexcept
@@ -145,8 +151,8 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      子ウィジットの取得
-     *  \return     子ウィジットのリスト
+     *  \brief      子ウィジェットの取得
+     *  \return     子ウィジェットのリスト
      */
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] const STL::list<Widget *> &GetChildren() const noexcept
@@ -163,7 +169,7 @@ public:
      *  \param[in]  identifier  設定するイベントID
      */
     /* ------------------------------------------------------------------------- */
-    constexpr void SetEventIdentifier(EventID identifier) noexcept
+    constexpr void SetEventID(EventID identifier) noexcept
     {
         _eventIdentifier = identifier;
     }
@@ -174,14 +180,14 @@ public:
      *  \return     イベントID
      */
     /* ------------------------------------------------------------------------- */
-    [[nodiscard]] constexpr EventID GetEventIdentifier() const noexcept
+    [[nodiscard]] constexpr EventID GetEventID() const noexcept
     {
         return _eventIdentifier;
     }
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      ウィジットの中心アライメントを設定
+     *  \brief      ウィジェットの中心アライメントを設定
      *  \param[in]  pivotAlignment  中心位置のアライメント
      */
     /* ------------------------------------------------------------------------- */
@@ -192,7 +198,7 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      ウィジットの中心アライメントを取得
+     *  \brief      ウィジェットの中心アライメントを取得
      *  \return     中心位置のアライメント
      */
     /* ------------------------------------------------------------------------- */
@@ -203,7 +209,7 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      ウィジットのアンカーを設定
+     *  \brief      ウィジェットのアンカーを設定
      *  \param[in]  anchorAlignment     アンカー設定
      */
     /* ------------------------------------------------------------------------- */
@@ -214,7 +220,7 @@ public:
 
     /* ------------------------------------------------------------------------- */
     /*!
-     *  \brief      ウィジットのアンカー取得
+     *  \brief      ウィジェットのアンカー取得
      *  \return     アンカー設定
      */
     /* ------------------------------------------------------------------------- */
@@ -245,11 +251,33 @@ public:
         return _eventTouchID;
     }
 
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      自動レイアウトの設定
+     *  \param[in]  autoLayout  設定する自動レイアウトの種類
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr void SetAutoLayout(AutoLayout autoLayout) noexcept
+    {
+        _autoLayout = autoLayout;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      自動レイアウトの取得
+     *  \return     現在の自動レイアウト設定
+     */
+    /* ------------------------------------------------------------------------- */
+    [[nodiscard]] AutoLayout GetAutoLayout() const noexcept
+    {
+        return _autoLayout;
+    }
+
 protected:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      更新処理
-     *  \param[in]  position    このウィジットの位置
+     *  \param[in]  position    このウィジェットの位置
      */
     /* ------------------------------------------------------------------------- */
     virtual void OnUpdate(const Vector2 &position) noexcept
@@ -260,7 +288,7 @@ protected:
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      描画処理
-     *  \param[in]  position    このウィジットの位置
+     *  \param[in]  position    このウィジェットの位置
      */
     /* ------------------------------------------------------------------------- */
     virtual void OnRender(const Vector2 &position) noexcept
@@ -286,7 +314,7 @@ private:
     void ApplyEventResult(EventContext *eventContext, const EventResult &result) noexcept;
     void SendEvent(EventContext *eventContext, EventType eventType, uint32_t argument = 0, Input::TouchID touchID = Input::TouchID::Invalid) noexcept;
 
-    [[nodiscard]] Vector2 GetAdjustedPosition() const noexcept;
+    void UpdateRectangleCache(const Vector2 &autoLayoutOffset = Vector2()) noexcept;
 
     uint32_t _typeIdentifier;
 
@@ -303,15 +331,20 @@ private:
 
     Alignment _pivotAlignment;
     Alignment _anchorAlignment;
+
+    AutoLayout _autoLayout{AutoLayout::Disable};
+
+    Rectangle _cachedRectangle;
+    bool _cachedIsEnabled{false};
 };
 
 /* ------------------------------------------------------------------------- */
 /*!
- *  \brief      型情報付きのウィジットクラス
+ *  \brief      型情報付きのウィジェットクラス
  *  \tparam     Type    識別子に関連付ける型
  */
 /* ------------------------------------------------------------------------- */
-template<typename Type>
+template <typename Type>
 class TypedWidget : public Widget
 {
 public:
@@ -321,7 +354,7 @@ public:
      *  \param[in]  type    識別子
      */
     /* ------------------------------------------------------------------------- */
-    TypedWidget(Type type) noexcept
+    explicit TypedWidget(Type type) noexcept
         : Widget(static_cast<uint32_t>(type))
     {
     }
@@ -336,7 +369,7 @@ public:
     /* ------------------------------------------------------------------------- */
     constexpr Type GetType() const noexcept
     {
-        return static_cast<Type>(GetTypeIdentifier());
+        return static_cast<Type>(GetTypeID());
     }
 };
 }    // namespace MGL::UI
