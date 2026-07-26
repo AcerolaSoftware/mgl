@@ -11,8 +11,6 @@
 #ifndef INCGUARD_MGL_INDEXED_FONT_RESOURCE_H_1682214465
 #define INCGUARD_MGL_INDEXED_FONT_RESOURCE_H_1682214465
 
-#include <climits>
-
 #include <mgl/render/font/mgl_font_resource.h>
 
 #include <mgl/render/mgl_renderer_2d.h>
@@ -115,7 +113,7 @@ private:
         int32_t remainCount{-1};                         // 残り表示数
 
         // コンストラクタ
-        constexpr Work(Renderer2D &renderer_) noexcept
+        explicit constexpr Work(Renderer2D &renderer_) noexcept
             : renderer(renderer_)
         {
         }
@@ -129,7 +127,7 @@ private:
     const Text::IndexedCharacter *PrintRuby(
         Work &work,
         const FontOption &fontOption,
-        const Text::IndexedCharacter *indexedString) noexcept;
+        const Text::IndexedCharacter *indexedString) const noexcept;
 
     float GetLineWidth(
         const Work &work,

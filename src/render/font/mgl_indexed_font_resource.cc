@@ -26,7 +26,6 @@ IndexedFontResource::IndexedFontResource(FontOrigin originType) noexcept
     SetEnabled(FontFeature::Tag, true);
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          文字の表示
@@ -46,7 +45,6 @@ bool IndexedFontResource::Print(
 {
     return Print(workdata, option, GetIndexConverter().ToIndexedString(text, true, true).get(), formatArgs);
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -85,7 +83,7 @@ bool IndexedFontResource::Print(
 
     work.drawOption.SetAlignment(kAlignmentMiddleCenter);
 
-    auto formattedString = Text::Format(indexedString, GetIndexConverter(), formatArgs);
+    const auto formattedString = Text::Format(indexedString, GetIndexConverter(), formatArgs);
 
     const Text::IndexedCharacter *current = formattedString.data();
     while (*current != Text::kIndexedCharacterEndOfText)
@@ -94,7 +92,7 @@ bool IndexedFontResource::Print(
         current = PrintLine(work, option, current);
 
         // 改行後の表示位置の更新
-        if (*current == MGL::Text::kIndexedCharacterNewLine)
+        if (*current == Text::kIndexedCharacterNewLine)
         {
             work.position.x = option.firstPosition.x;
             work.position.y += (GetLineAdvance() * option.scale.y) + option.margin.y;
@@ -114,7 +112,6 @@ bool IndexedFontResource::Print(
     return *current == Text::kIndexedCharacterEndOfText;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          １行分の文字を表示
@@ -126,24 +123,24 @@ bool IndexedFontResource::Print(
 /* ------------------------------------------------------------------------- */
 const Text::IndexedCharacter *IndexedFontResource::PrintLine(
     Work &work,
-    const Render::FontOption &fontOption,
+    const FontOption &fontOption,
     const Text::IndexedCharacter *indexedString) noexcept
 {
     // 入力された文字列の先頭が既に行末であれば何もしない
-    if ((*indexedString == MGL::Text::kIndexedCharacterNewLine) || (*indexedString == MGL::Text::kIndexedCharacterEndOfText))
+    if ((*indexedString == Text::kIndexedCharacterNewLine) || (*indexedString == Text::kIndexedCharacterEndOfText))
     {
         return indexedString;
     }
 
     // 水平アンカーが左寄せでなければ位置を補正
-    if ((fontOption.horizontalAlignment == MGL::Alignment::Horizontal::Center) ||
-        (fontOption.horizontalAlignment == MGL::Alignment::Horizontal::Right))
+    if ((fontOption.horizontalAlignment == Alignment::Horizontal::Center) ||
+        (fontOption.horizontalAlignment == Alignment::Horizontal::Right))
     {
         // 行末までの幅を計算
         float offset = GetLineWidth(work, fontOption, indexedString);
 
         // 中央揃えの場合はオフセットを半分にする
-        if (fontOption.horizontalAlignment == MGL::Alignment::Horizontal::Center)
+        if (fontOption.horizontalAlignment == Alignment::Horizontal::Center)
         {
             offset *= 0.5f;
         }
@@ -154,7 +151,7 @@ const Text::IndexedCharacter *IndexedFontResource::PrintLine(
     // 行の終端まで描画
     for (;; indexedString++)
     {
-        auto character = *indexedString;
+        const auto character = *indexedString;
 
         if (work.remainCount == 0)
         {
@@ -162,39 +159,39 @@ const Text::IndexedCharacter *IndexedFontResource::PrintLine(
         }
 
         // 改行か終了コードで終了
-        if ((character == MGL::Text::kIndexedCharacterNewLine) || (character == MGL::Text::kIndexedCharacterEndOfText))
+        if ((character == Text::kIndexedCharacterNewLine) || (character == Text::kIndexedCharacterEndOfText))
         {
             break;
         }
         // 色の変更
-        else if ((character & 0xFF00u) == MGL::Text::kTagParameterColor)
+        else if ((character & 0xFF00u) == Text::kTagParameterColor)
         {
-            const MGL::XColor color{static_cast<uint8_t>(character & 0xFFu)};
+            const XColor color{static_cast<uint8_t>(character & 0xFFu)};
             work.drawOption.SetMaskColor(color);
         }
         // 書体の変更
-        else if ((character & 0xFF00u) == MGL::Text::kTagParameterFace)
+        else if ((character & 0xFF00u) == Text::kTagParameterFace)
         {
-            work.faceType = GetFontFaceType(MGL::Text::FaceTypeIndex{static_cast<uint8_t>(character & 0xFFu)});
+            work.faceType = GetFontFaceType(Text::FaceTypeIndex{static_cast<uint8_t>(character & 0xFFu)});
         }
         // ルビ
-        else if ((character == MGL::Text::kIndexedCharacterRubyStart) || (character == MGL::Text::kIndexedCharacterWideRubyStart))
+        else if ((character == Text::kIndexedCharacterRubyStart) || (character == Text::kIndexedCharacterWideRubyStart))
         {
             indexedString = PrintRuby(work, fontOption, indexedString);
         }
         // 全てのタグをリセット
-        else if (character == MGL::Text::kIndexedCharacterTagReset)
+        else if (character == Text::kIndexedCharacterTagReset)
         {
             work.drawOption.SetMaskColor(fontOption.maskColor);
             work.faceType = FontFaceType::Default;
         }
         // 色をリセット
-        else if (character == MGL::Text::kIndexedCharacterColorReset)
+        else if (character == Text::kIndexedCharacterColorReset)
         {
             work.drawOption.SetMaskColor(fontOption.maskColor);
         }
         // 書体のリセット
-        else if (character == MGL::Text::kIndexedCharacterFaceReset)
+        else if (character == Text::kIndexedCharacterFaceReset)
         {
             work.faceType = FontFaceType::Default;
         }
@@ -204,7 +201,7 @@ const Text::IndexedCharacter *IndexedFontResource::PrintLine(
             if (glyph->texture.GetTexture().IsValid())
             {
                 const auto &textureBounds = glyph->texture.GetBounds();
-                const MGL::Vector2 drawPosition(
+                const Vector2 drawPosition(
                     work.position.x + (((textureBounds.width / 2.0f) + glyph->bearing.x) * fontOption.scale.x),
                     work.position.y + (((textureBounds.height / 2.0f) - glyph->bearing.y) * fontOption.scale.y));
 
@@ -223,7 +220,6 @@ const Text::IndexedCharacter *IndexedFontResource::PrintLine(
     return indexedString;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          ルビの表示
@@ -236,7 +232,7 @@ const Text::IndexedCharacter *IndexedFontResource::PrintLine(
 const Text::IndexedCharacter *IndexedFontResource::PrintRuby(
     Work &work,
     const FontOption &fontOption,
-    const Text::IndexedCharacter *indexedString) noexcept
+    const Text::IndexedCharacter *indexedString) const noexcept
 {
     // 親文字を幅広にするかを取得
     const bool isWide = *indexedString == Text::kIndexedCharacterWideRubyStart;
@@ -274,7 +270,7 @@ const Text::IndexedCharacter *IndexedFontResource::PrintRuby(
                 if (glyph->texture.GetTexture().IsValid())
                 {
                     const auto &textureBounds = glyph->texture.GetBounds();
-                    const MGL::Vector2 drawPosition(
+                    const Vector2 drawPosition(
                         currentPosition.x + (((textureBounds.width / 2.0f) + glyph->bearing.x) * fontOption.scale.x),
                         currentPosition.y + (((textureBounds.height / 2.0f) - glyph->bearing.y) * fontOption.scale.y));
 
@@ -307,14 +303,14 @@ const Text::IndexedCharacter *IndexedFontResource::PrintRuby(
     {
         if (!isSkipped)
         {
-            auto character = *current;
+            const auto character = *current;
 
             if (const auto *glyph = GetGlyph(character, FontFaceType::Ruby, fontOption); glyph != nullptr)
             {
                 if (glyph->texture.GetTexture().IsValid())
                 {
                     const auto &textureBounds = glyph->texture.GetBounds();
-                    const MGL::Vector2 drawPosition(
+                    const Vector2 drawPosition(
                         rubyPosition.x + (((textureBounds.width / 2.0f) + glyph->bearing.x) * fontOption.scale.x),
                         rubyPosition.y + (((textureBounds.height / 2.0f) - glyph->bearing.y) * fontOption.scale.y));
 
@@ -331,7 +327,6 @@ const Text::IndexedCharacter *IndexedFontResource::PrintRuby(
 
     return current;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -356,17 +351,17 @@ float IndexedFontResource::GetLineWidth(
         auto character = *current;
 
         // 改行
-        if ((character == MGL::Text::kIndexedCharacterNewLine) || (character == MGL::Text::kIndexedCharacterEndOfText))
+        if ((character == Text::kIndexedCharacterNewLine) || (character == Text::kIndexedCharacterEndOfText))
         {
             break;
         }
         // 書体の変更
-        else if ((character & 0xFF00u) == MGL::Text::kTagParameterFace)
+        else if ((character & 0xFF00u) == Text::kTagParameterFace)
         {
-            currentFaceType = GetFontFaceType(MGL::Text::FaceTypeIndex{static_cast<uint8_t>(character & 0xFFu)});
+            currentFaceType = GetFontFaceType(Text::FaceTypeIndex{static_cast<uint8_t>(character & 0xFFu)});
         }
         // ルビ
-        else if ((character == MGL::Text::kIndexedCharacterRubyStart) || (character == MGL::Text::kIndexedCharacterWideRubyStart))
+        else if ((character == Text::kIndexedCharacterRubyStart) || (character == Text::kIndexedCharacterWideRubyStart))
         {
             float baseTextWidth = 0.0f;
             float rubyTextWidth = 0.0f;
@@ -386,7 +381,7 @@ float IndexedFontResource::GetLineWidth(
             }
         }
         // 書体のリセット
-        else if ((character == MGL::Text::kIndexedCharacterTagReset) || (character == MGL::Text::kIndexedCharacterFaceReset))
+        else if ((character == Text::kIndexedCharacterTagReset) || (character == Text::kIndexedCharacterFaceReset))
         {
             currentFaceType = FontFaceType::Default;
         }
@@ -399,7 +394,6 @@ float IndexedFontResource::GetLineWidth(
 
     return width;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -422,7 +416,7 @@ const Text::IndexedCharacter *IndexedFontResource::GetRubyWidth(
     const auto *current = indexedString + 1;
     for (; *current != Text::kIndexedCharacterRubyDelimiter; current++)
     {
-        auto character = *current;
+        const auto character = *current;
 
         if (character >= Text::kIndexedCharacterReserveStart)
         {
@@ -439,7 +433,7 @@ const Text::IndexedCharacter *IndexedFontResource::GetRubyWidth(
     current++;
     for (; *current != Text::kIndexedCharacterRubyEnd; current++)
     {
-        auto character = *current;
+        const auto character = *current;
 
         if (character >= Text::kIndexedCharacterReserveStart)
         {
@@ -483,7 +477,7 @@ Text::IndexedCharacter IndexedFontResource::ToIndexedCharacter(char32_t characte
     }
 
     // 対応するインデックスを取得してインデックス文字に変換
-    auto indexedCharacter = static_cast<Text::IndexedCharacter>(GetIndex(character, faceType) & 0xFFFFu);
+    const auto indexedCharacter = static_cast<Text::IndexedCharacter>(GetIndex(character, faceType) & 0xFFFFu);
     if (indexedCharacter >= Text::kIndexedCharacterReserveStart)
     {
         return Text::kIndexedCharacterInvalid;
@@ -491,7 +485,6 @@ Text::IndexedCharacter IndexedFontResource::ToIndexedCharacter(char32_t characte
 
     return indexedCharacter;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -507,12 +500,9 @@ char32_t IndexedFontResource::ToUTF32(Text::IndexedCharacter indexedCharacter, F
     {
         return glyph->code;
     }
-    else
-    {
-        return 0;
-    }
-}
 
+    return 0;
+}
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -527,7 +517,6 @@ const FontGlyph *IndexedFontResource::GetGlyph(char32_t character, FontFaceType 
 {
     return GetGlyph(ToIndexedCharacter(character, faceType), faceType, option);
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -548,7 +537,6 @@ const FontGlyph *IndexedFontResource::GetGlyph(Text::IndexedCharacter character,
     return GetGlyph(static_cast<size_t>(character), faceType, option);
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      フェイスタイプのインデックスからフォントフェイスを取得
@@ -567,7 +555,6 @@ FontFaceType IndexedFontResource::GetFontFaceType(Text::FaceTypeIndex index) noe
 
     return FontFaceType::Default;
 }
-
 }    // namespace MGL::Render
 
 // vim: et ts=4 sw=4 sts=4

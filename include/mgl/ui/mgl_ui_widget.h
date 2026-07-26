@@ -287,11 +287,33 @@ protected:
 
     /* ------------------------------------------------------------------------- */
     /*!
+     *  \brief      更新後の処理
+     *  \param[in]  position    このウィジェットの位置
+     */
+    /* ------------------------------------------------------------------------- */
+    virtual void OnPostUpdate(const Vector2 &position) noexcept
+    {
+        (void)position;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
      *  \brief      描画処理
      *  \param[in]  position    このウィジェットの位置
      */
     /* ------------------------------------------------------------------------- */
     virtual void OnRender(const Vector2 &position) noexcept
+    {
+        (void)position;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      描画後の処理
+     *  \param[in]  position    このウィジェットの位置
+     */
+    /* ------------------------------------------------------------------------- */
+    virtual void OnPostRender(const Vector2 &position) noexcept
     {
         (void)position;
     }
@@ -367,7 +389,7 @@ public:
      *  \return     識別子
      */
     /* ------------------------------------------------------------------------- */
-    constexpr Type GetType() const noexcept
+    [[nodiscard]] constexpr Type GetType() const noexcept
     {
         return static_cast<Type>(GetTypeID());
     }

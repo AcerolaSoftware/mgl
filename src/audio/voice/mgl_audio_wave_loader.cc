@@ -18,10 +18,10 @@ namespace MGL::Audio
 {
 namespace
 {
-constexpr uint32_t kRiffID   = 0x46'46'49'52;   // RIFFチャンクID（"RIFF"）
-constexpr uint32_t kWaveID   = 0x45'56'41'57;   // WAVEフォーマットID（"WAVE"）
-constexpr uint32_t kFormatID = 0x20'74'6D'66;   // フォーマットチャンクID（"fmt "）
-constexpr uint32_t kDataID   = 0x61'74'61'64;   // データチャンクID（"data"）
+constexpr uint32_t kRiffID = 0x46'46'49'52;      // RIFFチャンクID（"RIFF"）
+constexpr uint32_t kWaveID = 0x45'56'41'57;      // WAVEフォーマットID（"WAVE"）
+constexpr uint32_t kFormatID = 0x20'74'6D'66;    // フォーマットチャンクID（"fmt "）
+constexpr uint32_t kDataID = 0x61'74'61'64;      // データチャンクID（"data"）
 }    // namespace
 
 
@@ -36,7 +36,7 @@ constexpr uint32_t kDataID   = 0x61'74'61'64;   // データチャンクID（"da
 bool WaveLoader::Open(const File::PathView &path) noexcept
 {
     // 既に読み込み済みであれば失敗
-    if (_isOpen)
+    if (_isOpened)
     {
         return false;
     }
@@ -124,7 +124,7 @@ bool WaveLoader::Open(const File::PathView &path) noexcept
     printf("  bitsPerSample: %d\n", _format.bitsPerSample);
 #endif
 
-    _isOpen = true;
+    _isOpened = true;
 
     return true;
 }
@@ -136,10 +136,10 @@ bool WaveLoader::Open(const File::PathView &path) noexcept
 /* ------------------------------------------------------------------------- */
 void WaveLoader::Close() noexcept
 {
-    if (IsOpen())
+    if (IsOpened())
     {
         _file.Close();
-        _isOpen = false;
+        _isOpened = false;
     }
 }
 
@@ -154,7 +154,7 @@ void WaveLoader::Close() noexcept
 size_t WaveLoader::GetSample(void *buffer, size_t bufferSize) noexcept
 {
     // オープン前は実行しない
-    if (!IsOpen())
+    if (!IsOpened())
     {
         return 0;
     }
@@ -199,7 +199,7 @@ size_t WaveLoader::GetSample(void *buffer, size_t bufferSize) noexcept
 size_t WaveLoader::GetSampleWithConvert(float *buffer, size_t bufferSize) noexcept
 {
     // オープン前は実行しない
-    if (!IsOpen())
+    if (!IsOpened())
     {
         return 0;
     }
@@ -211,18 +211,18 @@ size_t WaveLoader::GetSampleWithConvert(float *buffer, size_t bufferSize) noexce
     }
 
     // バッファの格納先のブロックサイズとフレーム数を算出
-    auto destBlockSize = _format.channelCount * sizeof(float);
-    auto destFrameCount = bufferSize / destBlockSize;
+    const auto destBlockSize = _format.channelCount * sizeof(float);
+    const auto destFrameCount = bufferSize / destBlockSize;
 
     // 一時バッファを準備
-    auto requestSize = destFrameCount * _format.blockSize;
-    auto readBuffer = STL::make_unique<std::byte[]>(requestSize);
+    const auto requestSize = destFrameCount * _format.blockSize;
+    const auto readBuffer = STL::make_unique<std::byte[]>(requestSize);
 
     try
     {
         // ファイルから一時バッファに読み込み
         _file.Seek(File::SeekType::Top, _dataOffset + _currentDataOffset);
-        auto readSize = _file.Read(readBuffer.get(), requestSize);
+        const auto readSize = _file.Read(readBuffer.get(), requestSize);
         _currentDataOffset += readSize;
 
         // 一時バッファから変換しつつfloatのバッファに格納

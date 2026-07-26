@@ -33,7 +33,7 @@ public:
      *  \return     インデックス文字
      */
     /* ------------------------------------------------------------------------- */
-    [[nodiscard]] virtual Text::IndexedCharacter ToIndexedCharacter(char32_t character, Render::FontFaceType faceType) const noexcept = 0;
+    [[nodiscard]] virtual IndexedCharacter ToIndexedCharacter(char32_t character, Render::FontFaceType faceType) const noexcept = 0;
 
     /* ------------------------------------------------------------------------- */
     /*!
@@ -43,7 +43,7 @@ public:
      *  \return     インデックスに対応したUTF-32エンコードの文字
      */
     /* ------------------------------------------------------------------------- */
-    [[nodiscard]] virtual char32_t ToUTF32(Text::IndexedCharacter indexedCharacter, Render::FontFaceType faceType) const noexcept = 0;
+    [[nodiscard]] virtual char32_t ToUTF32(IndexedCharacter indexedCharacter, Render::FontFaceType faceType) const noexcept = 0;
 
     /* ------------------------------------------------------------------------- */
     /*!
@@ -55,15 +55,15 @@ public:
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] virtual bool HasFontFace(Render::FontFaceType faceType) const noexcept = 0;
 
-    STL::unique_ptr<Text::IndexedCharacter[]> ToIndexedString(const char *text, bool enableFormat, bool enableTag) const noexcept;
+    STL::unique_ptr<IndexedCharacter[]> ToIndexedString(const char *text, bool enableFormat, bool enableTag) const noexcept;
 
 private:
-    const char *ParseSubstitute(STL::vector<Text::IndexedCharacter> &indexes, bool enable, const char *text, Render::FontFaceType faceType) const noexcept;
-    const char *ParseTag(STL::vector<Text::IndexedCharacter> &indexes, Render::FontFaceType &faceType, bool enable, const char *text) const noexcept;
-    static void ParseColorTag(STL::vector<Text::IndexedCharacter> &indexes, const STL::string &tagName) noexcept;
-    void ParseFaceTag(STL::vector<Text::IndexedCharacter> &indexes, Render::FontFaceType &faceType, const STL::string &tagName) const noexcept;
-    bool ParseRuby(STL::vector<Text::IndexedCharacter> &indexes, Render::FontFaceType faceType, const STL::string &tagName) const noexcept;
-    static void ParseResetTag(STL::vector<Text::IndexedCharacter> &indexes, Render::FontFaceType &faceType, const STL::string &tagName) noexcept;
+    const char *ParseSubstitute(STL::vector<IndexedCharacter> &indexes, bool enable, const char *text, Render::FontFaceType faceType) const noexcept;
+    const char *ParseTag(STL::vector<IndexedCharacter> &indexes, Render::FontFaceType &faceType, bool enable, const char *text) const noexcept;
+    static void ParseColorTag(STL::vector<IndexedCharacter> &indexes, const STL::string &tagName) noexcept;
+    void ParseFaceTag(STL::vector<IndexedCharacter> &indexes, Render::FontFaceType &faceType, const STL::string &tagName) const noexcept;
+    bool ParseRuby(STL::vector<IndexedCharacter> &indexes, Render::FontFaceType faceType, const STL::string &tagName) const noexcept;
+    static void ParseResetTag(STL::vector<IndexedCharacter> &indexes, Render::FontFaceType &faceType, const STL::string &tagName) noexcept;
     static const char *GetTagName(STL::string &tagName, const char *text) noexcept;
     static const char *GetUTF32(char32_t &u32char, const char *text) noexcept;
 };

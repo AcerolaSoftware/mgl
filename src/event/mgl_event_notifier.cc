@@ -150,7 +150,14 @@ RegisterList *Notifier::GetRegisterList(NotifyType type) noexcept
         return nullptr;
     }
 
-    return &_registerListArray[static_cast<size_t>(type)];
+    try
+    {
+        return &_registerListArray.at(static_cast<size_t>(type));
+    }
+    catch (const std::exception &)
+    {
+        return nullptr;
+    }
 }
 }    // namespace MGL::Event
 // vim: et ts=4 sw=4 sts=4

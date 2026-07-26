@@ -230,7 +230,7 @@ void PadState::UpdateRepeatFlags(const RepeatSetting &repeatSetting) noexcept
 
     for (size_t i = 1; i < _repeatTimerArray.size(); i++)
     {
-        auto button = PadButton(i);
+        const auto button = static_cast<PadButton>(i);
         auto &timer = _repeatTimerArray[i];
 
         // 初回入力

@@ -11,9 +11,6 @@
 #ifndef INCGUARD_MGL_TEXT_FORMAT_ARGUMENT_H_1622208320
 #define INCGUARD_MGL_TEXT_FORMAT_ARGUMENT_H_1622208320
 
-#include <type_traits>
-#include <utility>
-
 #include <mgl/file/mgl_file_path_view.h>
 #include <mgl/stl/mgl_stl_containers.h>
 #include <mgl/stl/mgl_stl_string.h>

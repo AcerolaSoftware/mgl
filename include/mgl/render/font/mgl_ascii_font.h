@@ -11,6 +11,7 @@
 #ifndef INCGUARD_MGL_ASCII_FONT_H_1622021769
 #define INCGUARD_MGL_ASCII_FONT_H_1622021769
 
+#include <mgl/common/containers/mgl_array.h>
 #include <mgl/file/mgl_file_path_view.h>
 #include <mgl/render/font/mgl_indexed_font_resource.h>
 #include <mgl/render/mgl_renderer_2d.h>
@@ -21,20 +22,20 @@ namespace MGL::Render
 class AsciiFont : public IndexedFontResource
 {
 public:
-    AsciiFont(TextureKey textureKey, uint32_t characterWidth, uint32_t characterHeight, const Vector2 &sourceOffset = MGL::Vector2()) noexcept;
-    AsciiFont(const TextureWithBounds &textureBounds) noexcept;
+    AsciiFont(TextureKey textureKey, uint32_t characterWidth, uint32_t characterHeight, const Vector2 &sourceOffset = Vector2()) noexcept;
+    explicit AsciiFont(const TextureWithBounds &textureBounds) noexcept;
     AsciiFont(
         const File::PathView &imagePath,
         uint32_t characterWidth,
         uint32_t characterHeight,
-        const Vector2 &sourceOffset = MGL::Vector2(),
+        const Vector2 &sourceOffset = Vector2(),
         TextureLoaderKey loaderKey = TextureStorage::kDefaultLoaderKey) noexcept;
     AsciiFont(
         const void *imageData,
         size_t dataSize,
         uint32_t characterWidth,
         uint32_t characterHeight,
-        const Vector2 &sourceOffset = MGL::Vector2(),
+        const Vector2 &sourceOffset = Vector2(),
         TextureLoaderKey loaderKey = TextureStorage::kDefaultLoaderKey) noexcept;
 
     void Initialize() noexcept;
@@ -82,7 +83,7 @@ private:
     Texture _texture;
     Vector2 _characterSize;
     Vector2 _sourceOffset;
-    STL::unique_ptr<FontGlyph[]> _glyphs;
+    Array<FontGlyph> _glyphs;
 };
 }    // namespace MGL::Render
 

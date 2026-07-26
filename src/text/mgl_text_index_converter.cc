@@ -8,9 +8,9 @@
  */
 /* ------------------------------------------------------------------------- */
 
-#include <cstring>
-
 #include <mgl/text/mgl_text_index_converter.h>
+
+#include <cstring>
 
 #include <mgl/common/mgl_color_xterm.h>
 #include <mgl/stl/mgl_stl_containers.h>
@@ -34,7 +34,7 @@ STL::unique_ptr<IndexedCharacter[]> IndexConverter::ToIndexedString(const char *
         return nullptr;
     }
 
-    STL::vector<Text::IndexedCharacter> indexes;
+    STL::vector<IndexedCharacter> indexes;
     indexes.reserve(strlen(text));
 
     auto currentFaceType = Render::FontFaceType::Default;
@@ -50,7 +50,7 @@ STL::unique_ptr<IndexedCharacter[]> IndexConverter::ToIndexedString(const char *
         {
             if (*current == 0x0A)    // LFのみ変換（CRは無視）
             {
-                indexes.push_back(Text::kIndexedCharacterNewLine);
+                indexes.push_back(kIndexedCharacterNewLine);
             }
             current++;
         }
@@ -84,11 +84,11 @@ STL::unique_ptr<IndexedCharacter[]> IndexConverter::ToIndexedString(const char *
         }
     }
 
-    indexes.push_back(Text::kIndexedCharacterEndOfText);
+    indexes.push_back(kIndexedCharacterEndOfText);
 
     // ユニークポインタに変換
-    auto indexedString = STL::make_unique<Text::IndexedCharacter[]>(indexes.size());
-    memcpy(indexedString.get(), indexes.data(), sizeof(Text::IndexedCharacter) * indexes.size());
+    auto indexedString = STL::make_unique<IndexedCharacter[]>(indexes.size());
+    memcpy(indexedString.get(), indexes.data(), sizeof(IndexedCharacter) * indexes.size());
 
     return indexedString;
 }
@@ -104,10 +104,11 @@ STL::unique_ptr<IndexedCharacter[]> IndexConverter::ToIndexedString(const char *
  *  \return     解析した文字の次のアドレス．失敗時はtextと同じ
  */
 /* ------------------------------------------------------------------------- */
-const char *IndexConverter::ParseSubstitute(STL::vector<Text::IndexedCharacter> &indexes,
-                                            bool enable,
-                                            const char *text,
-                                            Render::FontFaceType faceType) const noexcept
+const char *IndexConverter::ParseSubstitute(
+    STL::vector<IndexedCharacter> &indexes,
+    bool enable,
+    const char *text,
+    Render::FontFaceType faceType) const noexcept
 {
     // フォーマットの無効化が指定されているならパースしない
     if (!enable)
@@ -124,7 +125,7 @@ const char *IndexConverter::ParseSubstitute(STL::vector<Text::IndexedCharacter> 
     // '{'が連続して続いている場合はエスケープシーケンス
     if (text[1] == '{')
     {
-        auto index = ToIndexedCharacter('{', faceType);
+        const auto index = ToIndexedCharacter('{', faceType);
         if ((index != kIndexedCharacterInvalid) && (index != kIndexedCharacterIgnore))
         {
             indexes.push_back(index);
@@ -139,19 +140,18 @@ const char *IndexConverter::ParseSubstitute(STL::vector<Text::IndexedCharacter> 
     {
         if (options.isValid)
         {
-            auto indexedOptions = Text::FormatArgument::ToIndexedCharacters(options);
+            const auto indexedOptions = FormatArgument::ToIndexedCharacters(options);
             for (const auto index : indexedOptions)
             {
                 indexes.push_back(index);
             }
-            indexes.push_back(Text::kIndexedCharacterSubstitute);
+            indexes.push_back(kIndexedCharacterSubstitute);
         }
 
         return next;
     }
     return text;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -163,10 +163,11 @@ const char *IndexConverter::ParseSubstitute(STL::vector<Text::IndexedCharacter> 
  *  \return         解析した文字の次のアドレス．失敗時はtextと同じ
  */
 /* ------------------------------------------------------------------------- */
-const char *IndexConverter::ParseTag(STL::vector<Text::IndexedCharacter> &indexes,
-                                     Render::FontFaceType &faceType,
-                                     bool enable,
-                                     const char *text) const noexcept
+const char *IndexConverter::ParseTag(
+    STL::vector<IndexedCharacter> &indexes,
+    Render::FontFaceType &faceType,
+    bool enable,
+    const char *text) const noexcept
 {
     // 無効なら何もしない
     if (!enable)
@@ -185,7 +186,7 @@ const char *IndexConverter::ParseTag(STL::vector<Text::IndexedCharacter> &indexe
     // '<'が連続しているならエスケープシーケンス
     if (*current == '<')
     {
-        auto index = ToIndexedCharacter('<', faceType);
+        const auto index = ToIndexedCharacter('<', faceType);
         if ((index != kIndexedCharacterInvalid) && (index != kIndexedCharacterIgnore))
         {
             indexes.push_back(index);
@@ -194,7 +195,7 @@ const char *IndexConverter::ParseTag(STL::vector<Text::IndexedCharacter> &indexe
         return current + 1;
     }
 
-    auto tagType = *current++;
+    const auto tagType = *current++;
 
     // タグを解析
     if ((tagType == '#') || (tagType == '$') || (tagType == '@') || (tagType == '/'))
@@ -232,7 +233,6 @@ const char *IndexConverter::ParseTag(STL::vector<Text::IndexedCharacter> &indexe
     return text;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          色指定タグを解析
@@ -240,8 +240,9 @@ const char *IndexConverter::ParseTag(STL::vector<Text::IndexedCharacter> &indexe
  *  \param[in]      tagName     タグ名
  */
 /* ------------------------------------------------------------------------- */
-void IndexConverter::ParseColorTag(STL::vector<Text::IndexedCharacter> &indexes,
-                                   const STL::string &tagName) noexcept
+void IndexConverter::ParseColorTag(
+    STL::vector<IndexedCharacter> &indexes,
+    const STL::string &tagName) noexcept
 {
     if (!tagName.empty())
     {
@@ -252,7 +253,6 @@ void IndexConverter::ParseColorTag(STL::vector<Text::IndexedCharacter> &indexes,
     }
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          書体指定タグを解析
@@ -261,9 +261,10 @@ void IndexConverter::ParseColorTag(STL::vector<Text::IndexedCharacter> &indexes,
  *  \param[in]      tagName     タグ名
  */
 /* ------------------------------------------------------------------------- */
-void IndexConverter::ParseFaceTag(STL::vector<Text::IndexedCharacter> &indexes,
-                                  Render::FontFaceType &faceType,
-                                  const STL::string &tagName) const noexcept
+void IndexConverter::ParseFaceTag(
+    STL::vector<IndexedCharacter> &indexes,
+    Render::FontFaceType &faceType,
+    const STL::string &tagName) const noexcept
 {
     // 一旦はボールドのみに対応する．今後どうするかは未定
     if (tagName == "bold")
@@ -276,7 +277,6 @@ void IndexConverter::ParseFaceTag(STL::vector<Text::IndexedCharacter> &indexes,
     }
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          ルビを解析
@@ -287,9 +287,10 @@ void IndexConverter::ParseFaceTag(STL::vector<Text::IndexedCharacter> &indexes,
  *  \retval         false       失敗
  */
 /* ------------------------------------------------------------------------- */
-bool IndexConverter::ParseRuby(STL::vector<Text::IndexedCharacter> &indexes,
-                               Render::FontFaceType faceType,
-                               const STL::string &tagName) const noexcept
+bool IndexConverter::ParseRuby(
+    STL::vector<IndexedCharacter> &indexes,
+    Render::FontFaceType faceType,
+    const STL::string &tagName) const noexcept
 {
     STL::string baseText;
     STL::string rubyText;
@@ -406,7 +407,7 @@ bool IndexConverter::ParseRuby(STL::vector<Text::IndexedCharacter> &indexes,
     }
 
     // 親文字をインデックス文字に変換
-    for (auto character : u32BaseText)
+    for (const auto character : u32BaseText)
     {
         auto index = ToIndexedCharacter(character, faceType);
         if ((index != kIndexedCharacterInvalid) && (index != kIndexedCharacterIgnore))
@@ -437,7 +438,6 @@ bool IndexConverter::ParseRuby(STL::vector<Text::IndexedCharacter> &indexes,
     return true;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          リセットタグを解析
@@ -446,9 +446,10 @@ bool IndexConverter::ParseRuby(STL::vector<Text::IndexedCharacter> &indexes,
  *  \param[in]      tagName     タグ名
  */
 /* ------------------------------------------------------------------------- */
-void IndexConverter::ParseResetTag(STL::vector<Text::IndexedCharacter> &indexes,
-                                   Render::FontFaceType &faceType,
-                                   const STL::string &tagName) noexcept
+void IndexConverter::ParseResetTag(
+    STL::vector<IndexedCharacter> &indexes,
+    Render::FontFaceType &faceType,
+    const STL::string &tagName) noexcept
 {
     // タグ名が空であれば全てのタグをリセット
     if (tagName.empty())
@@ -458,7 +459,7 @@ void IndexConverter::ParseResetTag(STL::vector<Text::IndexedCharacter> &indexes,
     }
     else
     {
-        for (auto letter : tagName)
+        for (const auto letter : tagName)
         {
             // 色変更をリセット
             if (letter == '#')
@@ -474,7 +475,6 @@ void IndexConverter::ParseResetTag(STL::vector<Text::IndexedCharacter> &indexes,
         }
     }
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -508,7 +508,6 @@ const char *IndexConverter::GetTagName(STL::string &tagName, const char *text) n
         }
     }
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -555,7 +554,7 @@ const char *IndexConverter::GetUTF32(char32_t &u32char, const char *text) noexce
     // 2バイト目以降を取得
     for (int i = 0; i < length - 1; i++)
     {
-        auto lowCode = static_cast<uint8_t>(text[i + 1]);
+        const auto lowCode = static_cast<uint8_t>(text[i + 1]);
         if ((lowCode >> 6u) != 0x02)
         {
             return nullptr;
@@ -575,7 +574,6 @@ const char *IndexConverter::GetUTF32(char32_t &u32char, const char *text) noexce
 
     return &text[length];
 }
-
 }    // namespace MGL::Text
 
 // vim: et ts=4 sw=4 sts=4

@@ -10,7 +10,6 @@
 #ifndef INCGUARD_MGL_FONT_RESOURCE_H_1622008768
 #define INCGUARD_MGL_FONT_RESOURCE_H_1622008768
 
-#include <mgl/math/mgl_vector2.h>
 #include <mgl/render/font/mgl_font_defs.h>
 #include <mgl/render/font/mgl_font_glyph.h>
 #include <mgl/render/font/mgl_font_option.h>
@@ -28,7 +27,7 @@ public:
      *  \brief      コンストラクタ
      */
     /* ------------------------------------------------------------------------- */
-    constexpr FontResource(FontOrigin originType) noexcept
+    explicit constexpr FontResource(FontOrigin originType) noexcept
         : _indexConverter(*this)
         , _originType(originType)
     {
@@ -47,10 +46,11 @@ public:
      *  \retval         false       文字列の表示を途中で中断した
      */
     /* ------------------------------------------------------------------------- */
-    virtual bool Print(FontWorkdata &workdata,
-                       const FontOption &option,
-                       const char *text,
-                       const Text::FormatArgs &formatArgs) noexcept
+    virtual bool Print(
+        FontWorkdata &workdata,
+        const FontOption &option,
+        const char *text,
+        const Text::FormatArgs &formatArgs) noexcept
     {
         (void)workdata;
         (void)option;
@@ -70,10 +70,11 @@ public:
      *  \retval         false           文字列の表示を途中で中断した
      */
     /* ------------------------------------------------------------------------- */
-    virtual bool Print(FontWorkdata &workdata,
-                       const FontOption &option,
-                       const Text::IndexedCharacter *indexedString,
-                       const Text::FormatArgs &formatArgs) noexcept
+    virtual bool Print(
+        FontWorkdata &workdata,
+        const FontOption &option,
+        const Text::IndexedCharacter *indexedString,
+        const Text::FormatArgs &formatArgs) noexcept
     {
         (void)workdata;
         (void)option;
@@ -230,7 +231,7 @@ private:
          *  \brief      コンストラクタ
          */
         /* ------------------------------------------------------------------------- */
-        constexpr IndexConverter(const FontResource &fontResource) noexcept
+        explicit constexpr IndexConverter(const FontResource &fontResource) noexcept
             : _resource(fontResource)
         {
         }

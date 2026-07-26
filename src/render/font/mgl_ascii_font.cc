@@ -14,9 +14,8 @@ namespace MGL::Render
 {
 namespace
 {
-constexpr size_t   kGlyphSize       = 0x80; // グリフの数
+constexpr size_t kGlyphSize = 0x80;    // グリフの数
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -36,7 +35,6 @@ AsciiFont::AsciiFont(TextureKey textureKey, uint32_t characterWidth, uint32_t ch
     Initialize();
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      コンストラクタ（領域付きテクスチャで初期化）
@@ -51,7 +49,6 @@ AsciiFont::AsciiFont(const TextureWithBounds &textureBounds) noexcept
 {
     Initialize();
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -71,7 +68,6 @@ AsciiFont::AsciiFont(const File::PathView &imagePath, uint32_t characterWidth, u
 {
     Initialize();
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -93,7 +89,6 @@ AsciiFont::AsciiFont(const void *imageData, size_t dataSize, uint32_t characterW
     Initialize();
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      初期化処理
@@ -101,13 +96,11 @@ AsciiFont::AsciiFont(const void *imageData, size_t dataSize, uint32_t characterW
 /* ------------------------------------------------------------------------- */
 void AsciiFont::Initialize() noexcept
 {
-    _glyphs = STL::make_unique<FontGlyph[]>(kGlyphSize);
+    _glyphs.New(kGlyphSize);
 
-    for (size_t i = 0; i < kGlyphSize; i++)
+    _glyphs.ForEach([&](const auto index, auto &glyph)
     {
-        auto &glyph = _glyphs[i];
-
-        glyph.code = static_cast<char32_t>(i);
+        glyph.code = static_cast<char32_t>(index);
         glyph.size = _characterSize;
         glyph.advance = _characterSize.x;
         glyph.bearing = Vector2(0.0f, 0.0f);
@@ -119,16 +112,15 @@ void AsciiFont::Initialize() noexcept
         else
         {
             const Vector2 texturePosition(
-                    static_cast<float>(i & 0xFu) * glyph.size.x,
-                    static_cast<float>((i >> 4u) & 0xFu) * glyph.size.y);
+                static_cast<float>(index & 0xFu) * glyph.size.x,
+                static_cast<float>((index >> 4u) & 0xFu) * glyph.size.y);
 
             glyph.texture = TextureWithBounds(
-                    _texture,
-                    Rectangle(texturePosition, _characterSize));
+                _texture,
+                Rectangle(texturePosition, _characterSize));
         };
-    }
+    });
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -145,10 +137,9 @@ size_t AsciiFont::GetIndex(char32_t character, [[maybe_unused]] FontFaceType fac
     {
         return static_cast<size_t>('?');
     }
-    
+
     return character;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -160,9 +151,9 @@ size_t AsciiFont::GetIndex(char32_t character, [[maybe_unused]] FontFaceType fac
  */
 /* ------------------------------------------------------------------------- */
 const FontGlyph *AsciiFont::GetGlyph(
-        size_t index,
-        [[maybe_unused]] FontFaceType faceType,
-        [[maybe_unused]] const FontOption &option) const noexcept
+    size_t index,
+    [[maybe_unused]] FontFaceType faceType,
+    [[maybe_unused]] const FontOption &option) const noexcept
 {
     if (index >= kGlyphSize)
     {
@@ -171,7 +162,6 @@ const FontGlyph *AsciiFont::GetGlyph(
 
     return &_glyphs[index];
 }
-
-}   // namespace MGL::Render
+}    // namespace MGL::Render
 
 // vim: et ts=4 sw=4 sts=4

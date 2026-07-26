@@ -27,7 +27,7 @@ enum class FontKey : uint32_t {};
 using FontResourceMap = STL::unordered_map<FontKey, SharedFontResource>;
 
 //! フォントキーを生成する際のハッシュのシード値
-constexpr uint32_t kDefaultFontKeySeed = MGL::Hash::kFNV1aDefaultValue32;    // 32bitの値なら何でもいい．衝突する場合は変更を
+constexpr uint32_t kDefaultFontKeySeed = Hash::kFNV1aDefaultValue32;    // 32bitの値なら何でもいい．衝突する場合は変更を
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -39,11 +39,11 @@ constexpr uint32_t kDefaultFontKeySeed = MGL::Hash::kFNV1aDefaultValue32;    // 
 /* ------------------------------------------------------------------------- */
 constexpr FontKey MakeFontKey(const char *key, uint32_t seed = kDefaultFontKeySeed) noexcept
 {
-    return FontKey{MGL::Hash::FNV1a(key, seed)};
+    return FontKey{Hash::FNV1a(key, seed)};
 }
 
 //! フォントストレージクラス
-class FontStorage : public MGL::SharedSingleton<FontStorage>
+class FontStorage : public SharedSingleton<FontStorage>
 {
 public:
     static STL::unique_ptr<FontStorage> &GetInstanceRef() noexcept;

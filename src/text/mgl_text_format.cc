@@ -69,7 +69,6 @@ STL::string Format(const STL::string &text, const FormatArgs &args) noexcept
     return dest;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      インデックス文字列のフォーマット
@@ -95,7 +94,7 @@ STL::vector<IndexedCharacter> Format(const IndexedCharacter *indexedText, const 
         if ((index >= kIndexedCharacterSubstituteOptionReserveStart) && (index <= kIndexedCharacterSubstituteOptionReserveEnd))
         {
             const uint8_t value = index & 0xFFu;
-            switch (auto substType = index & 0xFF00u; substType)
+            switch (const auto substType = index & 0xFF00u; substType)
             {
                 // インデックス
                 case kSubstituteFormatMaskIndex:
@@ -104,12 +103,12 @@ STL::vector<IndexedCharacter> Format(const IndexedCharacter *indexedText, const 
 
                 // 桁幅
                 case kSubstituteFormatMaskWidth:
-                    options.width = static_cast<int>(value);
+                    options.width = static_cast<int8_t>(value);
                     break;
 
                 // 小数点以下の桁幅
                 case kSubstituteFormatMaskPrecision:
-                    options.precision = static_cast<int>(value);
+                    options.precision = static_cast<int8_t>(value);
                     break;
 
                 // 桁幅埋め文字
@@ -190,7 +189,6 @@ STL::vector<IndexedCharacter> Format(const IndexedCharacter *indexedText, const 
 
     return dest;
 }
-
 }    // namespace MGL::Text
 
 // vim: et ts=4 sw=4 sts=4

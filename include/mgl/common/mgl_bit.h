@@ -11,7 +11,9 @@
 #ifndef INCGUARD_MGL_BIT_H_1610068077
 #define INCGUARD_MGL_BIT_H_1610068077
 
+#include <cstddef>
 #include <cstdint>
+#include <initializer_list>
 #include <type_traits>
 
 namespace MGL
@@ -24,7 +26,7 @@ namespace MGL
  *  \return     引数のビット番号をオンにしたT型の値
  */
 /* ------------------------------------------------------------------------- */
-template<typename T>
+template <typename T>
 constexpr T MakeBit(uint8_t bit) noexcept
 {
     return static_cast<T>(1u << bit);
@@ -38,7 +40,7 @@ constexpr T MakeBit(uint8_t bit) noexcept
  *  \tparam     FlagType    ビットフラグを保持するための値の型
  */
 /* ------------------------------------------------------------------------- */
-template<class EnumType, typename FlagType = uint32_t>
+template <class EnumType, typename FlagType = uint32_t>
 class EnumBitFlags
 {
 public:
@@ -78,6 +80,21 @@ public:
     constexpr explicit EnumBitFlags(FlagType value) noexcept
         : _value(value)
     {
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      コンストラクタ
+     *  \param[in]  values  設定する値のリスト
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr EnumBitFlags(const std::initializer_list<EnumType> &values) noexcept
+        : _value(0)
+    {
+        for (const auto &value : values)
+        {
+            _value |= FlagType(1u << UnderlyingType(value));
+        }
     }
 
     /* ------------------------------------------------------------------------- */
@@ -126,6 +143,23 @@ public:
     constexpr EnumBitFlags &Set(EnumType value) noexcept
     {
         _value |= FlagType(1u << UnderlyingType(value));
+        return *this;
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      指定した複数の値をセットする
+     *  \param[in]  values  EnumTypeの型のリスト
+     *  \return     自身の参照
+     */
+    /* ------------------------------------------------------------------------- */
+    constexpr EnumBitFlags &Set(const std::initializer_list<EnumType> &values) noexcept
+    {
+        for (const auto &value : values)
+        {
+            _value |= FlagType(1u << UnderlyingType(value));
+        }
+
         return *this;
     }
 

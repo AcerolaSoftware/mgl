@@ -55,7 +55,7 @@ void StreamQueue::Reset() noexcept
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      空いているバッファを取得
- *  \return     空いているバッファ．空きがない場合はnullptr
+ *  \return     空いているバッファ。空きがない場合はnullptr
  */
 /* ------------------------------------------------------------------------- */
 StreamQueue::QueueBuffer *StreamQueue::GetFreeBuffer() noexcept

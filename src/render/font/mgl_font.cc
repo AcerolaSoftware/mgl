@@ -34,7 +34,6 @@ Font Font::AddStorage(FontKey key, const SharedFontResource &resource) noexcept
     return font;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      フォントストレージからフォントを読み込み
@@ -51,7 +50,6 @@ bool Font::Load(FontKey key) noexcept
     return (_resource != nullptr);
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      文字の表示
@@ -65,7 +63,7 @@ bool Font::Print(const char *text, const Text::FormatArgs &args) noexcept
 {
     if (_resource != nullptr)
     {
-        auto result = _resource->Print(_work, _option, text, args);
+        const auto result = _resource->Print(_work, _option, text, args);
 
         if (_isOnceLimit)
         {
@@ -77,7 +75,6 @@ bool Font::Print(const char *text, const Text::FormatArgs &args) noexcept
 
     return false;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -92,7 +89,7 @@ bool Font::Print(const Text::IndexedCharacter *indexedString, const Text::Format
 {
     if (_resource != nullptr)
     {
-        auto result = _resource->Print(_work, _option, indexedString, args);
+        const auto result = _resource->Print(_work, _option, indexedString, args);
 
         if (_isOnceLimit)
         {

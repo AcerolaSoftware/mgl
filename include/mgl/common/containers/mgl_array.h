@@ -11,6 +11,7 @@
 #ifndef INCGUARD_MGL_ARRAY_H_1744450834
 #define INCGUARD_MGL_ARRAY_H_1744450834
 
+#include <initializer_list>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -79,6 +80,61 @@ public:
     Array(size_t arraySize, ValueType &&invalidValue, Memory::ClearMode clearMode = Memory::ClearMode::Auto) noexcept
     {
         Allocate(arraySize, clearMode);
+        SetInvalidValue(std::move(invalidValue));
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      コンストラクタ
+     *  \param[in]  initList    初期化子リスト
+     */
+    /* ------------------------------------------------------------------------- */
+    Array(std::initializer_list<ValueType> initList) noexcept
+    {
+        Allocate(static_cast<IndexType>(initList.size()), Memory::ClearMode::None);
+        SetInitializerList(initList);
+
+        if constexpr (std::is_pointer_v<ValueType>)
+        {
+            SetInvalidValue(nullptr);
+        }
+        else if constexpr (std::is_class_v<ValueType>)
+        {
+            SetInvalidValue(ValueType());
+        }
+        else
+        {
+            SetInvalidValue(static_cast<ValueType>(0));
+        }
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      コンストラクタ
+     *  \param[in]  initList        初期化子リスト
+     *  \param[in]  invalidValue    無効値として設定する値
+     */
+    /* ------------------------------------------------------------------------- */
+    Array(std::initializer_list<ValueType> initList, const ValueType &invalidValue) noexcept
+    {
+        Allocate(static_cast<IndexType>(initList.size()), Memory::ClearMode::None);
+        SetInitializerList(initList);
+
+        SetInvalidValue(invalidValue);
+    }
+
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      コンストラクタ
+     *  \param[in]  initList        初期化子リスト
+     *  \param[in]  invalidValue    無効値として設定する値（右辺値参照）
+     */
+    /* ------------------------------------------------------------------------- */
+    Array(std::initializer_list<ValueType> initList, ValueType &&invalidValue) noexcept
+    {
+        Allocate(static_cast<IndexType>(initList.size()), Memory::ClearMode::None);
+        SetInitializerList(initList);
+
         SetInvalidValue(std::move(invalidValue));
     }
 
@@ -509,6 +565,27 @@ public:
     }
 
 private:
+    /* ------------------------------------------------------------------------- */
+    /*!
+     *  \brief      初期化子リストの内容を設定
+     *  \param[in]  initList    初期化子リスト
+     */
+    /* ------------------------------------------------------------------------- */
+    void SetInitializerList(std::initializer_list<ValueType> &initList) noexcept
+    {
+        if (initList.size() == 0)
+        {
+            return;
+        }
+
+        auto *value = _top;
+        for (auto &initValue : initList)
+        {
+            *value = std::move(initValue);
+            ++value;
+        }
+    }
+
     /* ------------------------------------------------------------------------- */
     /*!
      *  \brief      配列の生成（内部用）

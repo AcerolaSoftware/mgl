@@ -22,7 +22,7 @@ struct FontOption
 {
     Vector2 firstPosition;                                                     //!< 初期基準位置
     Alignment::Horizontal horizontalAlignment{Alignment::Horizontal::Left};    //!< 水平方向の配置情報
-    Vector2 scale{1.0f, 1.0f};                                        //!< スケール値
+    Vector2 scale{1.0f, 1.0f};                                                 //!< スケール値
     Color maskColor{kColorWhite};                                              //!< マスクカラー
     SamplerType samplerType{SamplerType::Nearest};                             //!< サンプラータイプ
     Vector2 margin;                                                            //!< 字間と行間

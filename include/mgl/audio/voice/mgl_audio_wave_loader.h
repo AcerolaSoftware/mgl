@@ -38,9 +38,9 @@ public:
      *  \retval     false   オープンされていない
      */
     /* ------------------------------------------------------------------------- */
-    [[nodiscard]] constexpr bool IsOpen() const noexcept
+    [[nodiscard]] constexpr bool IsOpened() const noexcept
     {
-        return _isOpen;
+        return _isOpened;
     }
 
     /* ------------------------------------------------------------------------- */
@@ -95,7 +95,7 @@ public:
     size_t GetSampleWithConvert(float *buffer, size_t bufferSize) noexcept;
 
 private:
-    bool _isOpen{false};
+    bool _isOpened{false};
     Format _format{};
     File::ThrowingHandle _file;
     size_t _dataOffset{0};

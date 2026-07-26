@@ -25,7 +25,9 @@ void Widget::Update(const Vector2 &offset, bool updateEvent) noexcept
 {
     UpdateRectangleCache();
 
-    OnUpdate(_cachedRectangle.GetPosition() + offset);
+    const auto position = _cachedRectangle.GetPosition() + offset;
+
+    OnUpdate(position);
 
     for (auto &child : _children)
     {
@@ -36,6 +38,10 @@ void Widget::Update(const Vector2 &offset, bool updateEvent) noexcept
     {
         UpdateEvent(_eventContext.get(), offset);
     }
+
+    OnPostUpdate(position);
+
+    _cachedIsEnabled = false;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -250,12 +256,16 @@ void Widget::Render(const Vector2 &offset) noexcept
 
     UpdateRectangleCache();
 
-    OnRender(_cachedRectangle.GetPosition() + offset);
+    const auto position = _cachedRectangle.GetPosition() + offset;
+
+    OnRender(position);
 
     for (auto &child : _children)
     {
         child->Render(offset);
     }
+
+    OnPostRender(position);
 
     _cachedIsEnabled = false;
 }

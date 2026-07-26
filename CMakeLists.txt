@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(MGL
-    VERSION 1.1.17
+project(mgl
+    VERSION 1.1.18
     HOMEPAGE_URL https://acerola-software.jp/mgl-docs/ja/
     LANGUAGES CXX)
 
@@ -21,8 +21,18 @@ target_compile_options(mgl PUBLIC -Wconversion)
 target_compile_options(mgl PUBLIC -DMGL_TARGET_CORE_ONLY)
 
 target_compile_options(mgl PUBLIC
-    $<$<CONFIG:Release>: -Ofast>
+    $<$<CONFIG:Release>: -O2>
     $<$<CONFIG:Debug>: -g -DMGL_DEBUG>
 )
 
-target_include_directories(mgl PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(mgl PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+
+option(MGL_INSTALLABLE "Installable MGL" OFF)
+
+if (MGL_INSTALLABLE)
+    include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/mglInstallConfig.cmake.in)
+endif()
+

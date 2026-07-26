@@ -17,8 +17,8 @@ namespace MGL::Audio::SampleTypeConvert
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          符号付き8bit整数データに書き込み
- *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
- *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
+ *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
+ *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
  *  \param[in]      dataFormat  書き込み先のデータフォーマット
  *  \param[in]      inDataL     左チャンネルへ書き込む値
  *  \param[in]      inDataR     右チャンネルへ書き込む値
@@ -53,8 +53,8 @@ void WriteDataToSigned8(void **outDataL, void **outDataR, const DataFormat &data
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          符号付き16bit整数データに書き込み
- *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
- *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
+ *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
+ *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
  *  \param[in]      dataFormat  書き込み先のデータフォーマット
  *  \param[in]      inDataL     左チャンネルへ書き込む値
  *  \param[in]      inDataR     右チャンネルへ書き込む値
@@ -89,8 +89,8 @@ void WriteDataToSigned16(void **outDataL, void **outDataR, const DataFormat &dat
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          符号なし8bit整数データに書き込み
- *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
- *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
+ *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
+ *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
  *  \param[in]      dataFormat  書き込み先のデータフォーマット
  *  \param[in]      inDataL     左チャンネルへ書き込む値
  *  \param[in]      inDataR     右チャンネルへ書き込む値
@@ -102,19 +102,19 @@ void WriteDataToUnsigned8(void **outDataL, void **outDataR, const DataFormat &da
     auto *R = static_cast<uint8_t *>(*outDataR);
     if (dataFormat.channelCount == 1)
     {
-        *L++ = static_cast<uint8_t>((inDataL + 1.0f) / 2.0f * 255.0f);
+        *L++ = static_cast<uint8_t>((inDataL + 1.0f) * 127.5f);
     }
     else
     {
         if (R == nullptr)
         {
-            *L++ = static_cast<uint8_t>((inDataL + 1.0f) * 255.0f);
-            *L++ = static_cast<uint8_t>((inDataR + 1.0f) * 255.0f);
+            *L++ = static_cast<uint8_t>((inDataL + 1.0f) * 127.5f);
+            *L++ = static_cast<uint8_t>((inDataR + 1.0f) * 127.5f);
         }
         else
         {
-            *L++ = static_cast<uint8_t>((inDataL + 1.0f) * 255.0f);
-            *R++ = static_cast<uint8_t>((inDataR + 1.0f) * 255.0f);
+            *L++ = static_cast<uint8_t>((inDataL + 1.0f) * 127.5f);
+            *R++ = static_cast<uint8_t>((inDataR + 1.0f) * 127.5f);
         }
     }
 
@@ -125,8 +125,8 @@ void WriteDataToUnsigned8(void **outDataL, void **outDataR, const DataFormat &da
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          符号なし16bit整数データに書き込み
- *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
- *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
+ *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
+ *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
  *  \param[in]      dataFormat  書き込み先のデータフォーマット
  *  \param[in]      inDataL     左チャンネルへ書き込む値
  *  \param[in]      inDataR     右チャンネルへ書き込む値
@@ -138,19 +138,19 @@ void WriteDataToUnsigned16(void **outDataL, void **outDataR, const DataFormat &d
     auto *R = static_cast<uint16_t *>(*outDataR);
     if (dataFormat.channelCount == 1)
     {
-        *L++ = static_cast<uint16_t>((inDataL + 1.0f) / 2.0f * 65535.0f);
+        *L++ = static_cast<uint16_t>((inDataL + 1.0f) * 32767.5f);
     }
     else
     {
         if (R == nullptr)
         {
-            *L++ = static_cast<uint16_t>((inDataL + 1.0f) * 65535.0f);
-            *L++ = static_cast<uint16_t>((inDataR + 1.0f) * 65535.0f);
+            *L++ = static_cast<uint16_t>((inDataL + 1.0f) * 32767.5f);
+            *L++ = static_cast<uint16_t>((inDataR + 1.0f) * 32767.5f);
         }
         else
         {
-            *L++ = static_cast<uint16_t>((inDataL + 1.0f) * 65535.0f);
-            *R++ = static_cast<uint16_t>((inDataR + 1.0f) * 65535.0f);
+            *L++ = static_cast<uint16_t>((inDataL + 1.0f) * 32767.5f);
+            *R++ = static_cast<uint16_t>((inDataR + 1.0f) * 32767.5f);
         }
     }
 
@@ -161,8 +161,8 @@ void WriteDataToUnsigned16(void **outDataL, void **outDataR, const DataFormat &d
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief          32bit浮動小数点数データに書き込み
- *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
- *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置．書き込み後にアドレスを更新．
+ *  \param[in,out]  outDataL    左チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
+ *  \param[in,out]  outDataR    右チャンネルの書き込み開始位置。書き込み後にアドレスを更新。
  *  \param[in]      dataFormat  書き込み先のデータフォーマット
  *  \param[in]      inDataL     左チャンネルへ書き込む値
  *  \param[in]      inDataR     右チャンネルへ書き込む値
