@@ -378,6 +378,93 @@
 		2E5B5DE32668C4E4008801DA /* mgl_task_default_task_node.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E5B5DE22668C4E4008801DA /* mgl_task_default_task_node.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E5B5DE42668C4E4008801DA /* mgl_task_default_task_node.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E5B5DE22668C4E4008801DA /* mgl_task_default_task_node.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E5B5DE52668C4E4008801DA /* mgl_task_default_task_node.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E5B5DE22668C4E4008801DA /* mgl_task_default_task_node.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2E624999306578F800C1140F /* mgl_font_options.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624991306578F800C1140F /* mgl_font_options.h */; };
+		2E62499A306578F800C1140F /* mgl_font_instance.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624990306578F800C1140F /* mgl_font_instance.h */; };
+		2E62499B306578F800C1140F /* mgl_font_default_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498C306578F800C1140F /* mgl_font_default_renderer.h */; };
+		2E62499C306578F800C1140F /* mgl_font_i_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498E306578F800C1140F /* mgl_font_i_renderer.h */; };
+		2E62499D306578F800C1140F /* mgl_font_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624993306578F800C1140F /* mgl_font_renderer.h */; };
+		2E62499E306578F800C1140F /* mgl_font_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498F306578F800C1140F /* mgl_font_i_resource.h */; };
+		2E62499F306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624995306578F800C1140F /* mgl_font_resource_rasterized.h */; };
+		2E6249A0306578F800C1140F /* mgl_font_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624997306578F800C1140F /* mgl_font_types.h */; };
+		2E6249A1306578F800C1140F /* mgl_font_register.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624992306578F800C1140F /* mgl_font_register.h */; };
+		2E6249A2306578F800C1140F /* mgl_font_resource_ascii.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624994306578F800C1140F /* mgl_font_resource_ascii.h */; };
+		2E6249A3306578F800C1140F /* mgl_font_storage.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624996306578F800C1140F /* mgl_font_storage.h */; };
+		2E6249A4306578F800C1140F /* mgl_font_glyph.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498D306578F800C1140F /* mgl_font_glyph.h */; };
+		2E6249A5306578F800C1140F /* mgl_font_options.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624991306578F800C1140F /* mgl_font_options.h */; };
+		2E6249A6306578F800C1140F /* mgl_font_instance.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624990306578F800C1140F /* mgl_font_instance.h */; };
+		2E6249A7306578F800C1140F /* mgl_font_default_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498C306578F800C1140F /* mgl_font_default_renderer.h */; };
+		2E6249A8306578F800C1140F /* mgl_font_i_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498E306578F800C1140F /* mgl_font_i_renderer.h */; };
+		2E6249A9306578F800C1140F /* mgl_font_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624993306578F800C1140F /* mgl_font_renderer.h */; };
+		2E6249AA306578F800C1140F /* mgl_font_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498F306578F800C1140F /* mgl_font_i_resource.h */; };
+		2E6249AB306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624995306578F800C1140F /* mgl_font_resource_rasterized.h */; };
+		2E6249AC306578F800C1140F /* mgl_font_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624997306578F800C1140F /* mgl_font_types.h */; };
+		2E6249AD306578F800C1140F /* mgl_font_register.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624992306578F800C1140F /* mgl_font_register.h */; };
+		2E6249AE306578F800C1140F /* mgl_font_resource_ascii.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624994306578F800C1140F /* mgl_font_resource_ascii.h */; };
+		2E6249AF306578F800C1140F /* mgl_font_storage.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624996306578F800C1140F /* mgl_font_storage.h */; };
+		2E6249B0306578F800C1140F /* mgl_font_glyph.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498D306578F800C1140F /* mgl_font_glyph.h */; };
+		2E6249B1306578F800C1140F /* mgl_font_options.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624991306578F800C1140F /* mgl_font_options.h */; };
+		2E6249B2306578F800C1140F /* mgl_font_instance.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624990306578F800C1140F /* mgl_font_instance.h */; };
+		2E6249B3306578F800C1140F /* mgl_font_default_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498C306578F800C1140F /* mgl_font_default_renderer.h */; };
+		2E6249B4306578F800C1140F /* mgl_font_i_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498E306578F800C1140F /* mgl_font_i_renderer.h */; };
+		2E6249B5306578F800C1140F /* mgl_font_renderer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624993306578F800C1140F /* mgl_font_renderer.h */; };
+		2E6249B6306578F800C1140F /* mgl_font_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498F306578F800C1140F /* mgl_font_i_resource.h */; };
+		2E6249B7306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624995306578F800C1140F /* mgl_font_resource_rasterized.h */; };
+		2E6249B8306578F800C1140F /* mgl_font_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624997306578F800C1140F /* mgl_font_types.h */; };
+		2E6249B9306578F800C1140F /* mgl_font_register.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624992306578F800C1140F /* mgl_font_register.h */; };
+		2E6249BA306578F800C1140F /* mgl_font_resource_ascii.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624994306578F800C1140F /* mgl_font_resource_ascii.h */; };
+		2E6249BB306578F800C1140F /* mgl_font_storage.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624996306578F800C1140F /* mgl_font_storage.h */; };
+		2E6249BC306578F800C1140F /* mgl_font_glyph.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E62498D306578F800C1140F /* mgl_font_glyph.h */; };
+		2E6249F63065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F23065793C00C1140F /* mgl_font_resource_ascii.cc */; };
+		2E6249F73065793C00C1140F /* mgl_font_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F13065793C00C1140F /* mgl_font_renderer.cc */; };
+		2E6249F83065793C00C1140F /* mgl_font_storage.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F43065793C00C1140F /* mgl_font_storage.cc */; };
+		2E6249F93065793C00C1140F /* mgl_font_default_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249EF3065793C00C1140F /* mgl_font_default_renderer.cc */; };
+		2E6249FA3065793C00C1140F /* mgl_font_register.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F03065793C00C1140F /* mgl_font_register.cc */; };
+		2E6249FB3065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F33065793C00C1140F /* mgl_font_resource_rasterized.cc */; };
+		2E6249FC3065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F23065793C00C1140F /* mgl_font_resource_ascii.cc */; };
+		2E6249FD3065793C00C1140F /* mgl_font_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F13065793C00C1140F /* mgl_font_renderer.cc */; };
+		2E6249FE3065793C00C1140F /* mgl_font_storage.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F43065793C00C1140F /* mgl_font_storage.cc */; };
+		2E6249FF3065793C00C1140F /* mgl_font_default_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249EF3065793C00C1140F /* mgl_font_default_renderer.cc */; };
+		2E624A003065793C00C1140F /* mgl_font_register.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F03065793C00C1140F /* mgl_font_register.cc */; };
+		2E624A013065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F33065793C00C1140F /* mgl_font_resource_rasterized.cc */; };
+		2E624A023065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F23065793C00C1140F /* mgl_font_resource_ascii.cc */; };
+		2E624A033065793C00C1140F /* mgl_font_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F13065793C00C1140F /* mgl_font_renderer.cc */; };
+		2E624A043065793C00C1140F /* mgl_font_storage.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F43065793C00C1140F /* mgl_font_storage.cc */; };
+		2E624A053065793C00C1140F /* mgl_font_default_renderer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249EF3065793C00C1140F /* mgl_font_default_renderer.cc */; };
+		2E624A063065793C00C1140F /* mgl_font_register.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F03065793C00C1140F /* mgl_font_register.cc */; };
+		2E624A073065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E6249F33065793C00C1140F /* mgl_font_resource_rasterized.cc */; };
+		2E624A0C3065796600C1140F /* mgl_icf_string.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A0A3065796600C1140F /* mgl_icf_string.cc */; };
+		2E624A0D3065796600C1140F /* mgl_icf_format.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A093065796600C1140F /* mgl_icf_format.cc */; };
+		2E624A0E3065796600C1140F /* mgl_icf_converter.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A083065796600C1140F /* mgl_icf_converter.cc */; };
+		2E624A0F3065796600C1140F /* mgl_icf_string.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A0A3065796600C1140F /* mgl_icf_string.cc */; };
+		2E624A103065796600C1140F /* mgl_icf_format.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A093065796600C1140F /* mgl_icf_format.cc */; };
+		2E624A113065796600C1140F /* mgl_icf_converter.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A083065796600C1140F /* mgl_icf_converter.cc */; };
+		2E624A123065796600C1140F /* mgl_icf_string.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A0A3065796600C1140F /* mgl_icf_string.cc */; };
+		2E624A133065796600C1140F /* mgl_icf_format.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A093065796600C1140F /* mgl_icf_format.cc */; };
+		2E624A143065796600C1140F /* mgl_icf_converter.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2E624A083065796600C1140F /* mgl_icf_converter.cc */; };
+		2E624A1E3065797A00C1140F /* mgl_icf_converter.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A163065797A00C1140F /* mgl_icf_converter.h */; };
+		2E624A1F3065797A00C1140F /* mgl_icf_string_view.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1B3065797A00C1140F /* mgl_icf_string_view.h */; };
+		2E624A203065797A00C1140F /* mgl_icf_control_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A153065797A00C1140F /* mgl_icf_control_code.h */; };
+		2E624A213065797A00C1140F /* mgl_icf_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1C3065797A00C1140F /* mgl_icf_types.h */; };
+		2E624A223065797A00C1140F /* mgl_icf_format.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A173065797A00C1140F /* mgl_icf_format.h */; };
+		2E624A233065797A00C1140F /* mgl_icf_index_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A193065797A00C1140F /* mgl_icf_index_code.h */; };
+		2E624A243065797A00C1140F /* mgl_icf_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A183065797A00C1140F /* mgl_icf_i_resource.h */; };
+		2E624A253065797A00C1140F /* mgl_icf_string.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1A3065797A00C1140F /* mgl_icf_string.h */; };
+		2E624A263065797A00C1140F /* mgl_icf_converter.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A163065797A00C1140F /* mgl_icf_converter.h */; };
+		2E624A273065797A00C1140F /* mgl_icf_string_view.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1B3065797A00C1140F /* mgl_icf_string_view.h */; };
+		2E624A283065797A00C1140F /* mgl_icf_control_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A153065797A00C1140F /* mgl_icf_control_code.h */; };
+		2E624A293065797A00C1140F /* mgl_icf_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1C3065797A00C1140F /* mgl_icf_types.h */; };
+		2E624A2A3065797A00C1140F /* mgl_icf_format.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A173065797A00C1140F /* mgl_icf_format.h */; };
+		2E624A2B3065797A00C1140F /* mgl_icf_index_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A193065797A00C1140F /* mgl_icf_index_code.h */; };
+		2E624A2C3065797A00C1140F /* mgl_icf_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A183065797A00C1140F /* mgl_icf_i_resource.h */; };
+		2E624A2D3065797A00C1140F /* mgl_icf_string.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1A3065797A00C1140F /* mgl_icf_string.h */; };
+		2E624A2E3065797A00C1140F /* mgl_icf_converter.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A163065797A00C1140F /* mgl_icf_converter.h */; };
+		2E624A2F3065797A00C1140F /* mgl_icf_string_view.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1B3065797A00C1140F /* mgl_icf_string_view.h */; };
+		2E624A303065797A00C1140F /* mgl_icf_control_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A153065797A00C1140F /* mgl_icf_control_code.h */; };
+		2E624A313065797A00C1140F /* mgl_icf_types.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1C3065797A00C1140F /* mgl_icf_types.h */; };
+		2E624A323065797A00C1140F /* mgl_icf_format.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A173065797A00C1140F /* mgl_icf_format.h */; };
+		2E624A333065797A00C1140F /* mgl_icf_index_code.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A193065797A00C1140F /* mgl_icf_index_code.h */; };
+		2E624A343065797A00C1140F /* mgl_icf_i_resource.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A183065797A00C1140F /* mgl_icf_i_resource.h */; };
+		2E624A353065797A00C1140F /* mgl_icf_string.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E624A1A3065797A00C1140F /* mgl_icf_string.h */; };
 		2E6535EC269982ED007165E4 /* mgl_alignment.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E6535EB269982ED007165E4 /* mgl_alignment.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E6535ED269982ED007165E4 /* mgl_alignment.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E6535EB269982ED007165E4 /* mgl_alignment.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E6535EE269982ED007165E4 /* mgl_alignment.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E6535EB269982ED007165E4 /* mgl_alignment.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -1138,6 +1225,35 @@
 		2E5B5DD126687E62008801DA /* mgl_task.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_task.cc; sourceTree = "<group>"; };
 		2E5B5DD526687E6A008801DA /* mgl_task.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_task.h; sourceTree = "<group>"; };
 		2E5B5DE22668C4E4008801DA /* mgl_task_default_task_node.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_task_default_task_node.h; sourceTree = "<group>"; };
+		2E62498C306578F800C1140F /* mgl_font_default_renderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_default_renderer.h; sourceTree = "<group>"; };
+		2E62498D306578F800C1140F /* mgl_font_glyph.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_glyph.h; sourceTree = "<group>"; };
+		2E62498E306578F800C1140F /* mgl_font_i_renderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_i_renderer.h; sourceTree = "<group>"; };
+		2E62498F306578F800C1140F /* mgl_font_i_resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_i_resource.h; sourceTree = "<group>"; };
+		2E624990306578F800C1140F /* mgl_font_instance.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_instance.h; sourceTree = "<group>"; };
+		2E624991306578F800C1140F /* mgl_font_options.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_options.h; sourceTree = "<group>"; };
+		2E624992306578F800C1140F /* mgl_font_register.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_register.h; sourceTree = "<group>"; };
+		2E624993306578F800C1140F /* mgl_font_renderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_renderer.h; sourceTree = "<group>"; };
+		2E624994306578F800C1140F /* mgl_font_resource_ascii.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_resource_ascii.h; sourceTree = "<group>"; };
+		2E624995306578F800C1140F /* mgl_font_resource_rasterized.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_resource_rasterized.h; sourceTree = "<group>"; };
+		2E624996306578F800C1140F /* mgl_font_storage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_storage.h; sourceTree = "<group>"; };
+		2E624997306578F800C1140F /* mgl_font_types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_font_types.h; sourceTree = "<group>"; };
+		2E6249EF3065793C00C1140F /* mgl_font_default_renderer.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_default_renderer.cc; sourceTree = "<group>"; };
+		2E6249F03065793C00C1140F /* mgl_font_register.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_register.cc; sourceTree = "<group>"; };
+		2E6249F13065793C00C1140F /* mgl_font_renderer.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_renderer.cc; sourceTree = "<group>"; };
+		2E6249F23065793C00C1140F /* mgl_font_resource_ascii.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_resource_ascii.cc; sourceTree = "<group>"; };
+		2E6249F33065793C00C1140F /* mgl_font_resource_rasterized.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_resource_rasterized.cc; sourceTree = "<group>"; };
+		2E6249F43065793C00C1140F /* mgl_font_storage.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_font_storage.cc; sourceTree = "<group>"; };
+		2E624A083065796600C1140F /* mgl_icf_converter.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_icf_converter.cc; sourceTree = "<group>"; };
+		2E624A093065796600C1140F /* mgl_icf_format.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_icf_format.cc; sourceTree = "<group>"; };
+		2E624A0A3065796600C1140F /* mgl_icf_string.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_icf_string.cc; sourceTree = "<group>"; };
+		2E624A153065797A00C1140F /* mgl_icf_control_code.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_control_code.h; sourceTree = "<group>"; };
+		2E624A163065797A00C1140F /* mgl_icf_converter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_converter.h; sourceTree = "<group>"; };
+		2E624A173065797A00C1140F /* mgl_icf_format.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_format.h; sourceTree = "<group>"; };
+		2E624A183065797A00C1140F /* mgl_icf_i_resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_i_resource.h; sourceTree = "<group>"; };
+		2E624A193065797A00C1140F /* mgl_icf_index_code.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_index_code.h; sourceTree = "<group>"; };
+		2E624A1A3065797A00C1140F /* mgl_icf_string.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_string.h; sourceTree = "<group>"; };
+		2E624A1B3065797A00C1140F /* mgl_icf_string_view.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_string_view.h; sourceTree = "<group>"; };
+		2E624A1C3065797A00C1140F /* mgl_icf_types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_icf_types.h; sourceTree = "<group>"; };
 		2E6535EB269982ED007165E4 /* mgl_alignment.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_alignment.h; sourceTree = "<group>"; };
 		2E6535F1269D369D007165E4 /* mgl_ui_widget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_ui_widget.h; sourceTree = "<group>"; };
 		2E6535F2269D369D007165E4 /* mgl_ui_event.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_ui_event.h; sourceTree = "<group>"; };
@@ -1731,6 +1847,63 @@
 			path = task;
 			sourceTree = "<group>";
 		};
+		2E624998306578F800C1140F /* font */ = {
+			isa = PBXGroup;
+			children = (
+				2E62498C306578F800C1140F /* mgl_font_default_renderer.h */,
+				2E62498D306578F800C1140F /* mgl_font_glyph.h */,
+				2E62498E306578F800C1140F /* mgl_font_i_renderer.h */,
+				2E62498F306578F800C1140F /* mgl_font_i_resource.h */,
+				2E624990306578F800C1140F /* mgl_font_instance.h */,
+				2E624991306578F800C1140F /* mgl_font_options.h */,
+				2E624992306578F800C1140F /* mgl_font_register.h */,
+				2E624993306578F800C1140F /* mgl_font_renderer.h */,
+				2E624994306578F800C1140F /* mgl_font_resource_ascii.h */,
+				2E624995306578F800C1140F /* mgl_font_resource_rasterized.h */,
+				2E624996306578F800C1140F /* mgl_font_storage.h */,
+				2E624997306578F800C1140F /* mgl_font_types.h */,
+			);
+			path = font;
+			sourceTree = "<group>";
+		};
+		2E6249F53065793C00C1140F /* font */ = {
+			isa = PBXGroup;
+			children = (
+				2E6249EF3065793C00C1140F /* mgl_font_default_renderer.cc */,
+				2E6249F03065793C00C1140F /* mgl_font_register.cc */,
+				2E6249F13065793C00C1140F /* mgl_font_renderer.cc */,
+				2E6249F23065793C00C1140F /* mgl_font_resource_ascii.cc */,
+				2E6249F33065793C00C1140F /* mgl_font_resource_rasterized.cc */,
+				2E6249F43065793C00C1140F /* mgl_font_storage.cc */,
+			);
+			path = font;
+			sourceTree = "<group>";
+		};
+		2E624A0B3065796600C1140F /* icf */ = {
+			isa = PBXGroup;
+			children = (
+				2E624A083065796600C1140F /* mgl_icf_converter.cc */,
+				2E624A093065796600C1140F /* mgl_icf_format.cc */,
+				2E624A0A3065796600C1140F /* mgl_icf_string.cc */,
+			);
+			path = icf;
+			sourceTree = "<group>";
+		};
+		2E624A1D3065797A00C1140F /* icf */ = {
+			isa = PBXGroup;
+			children = (
+				2E624A153065797A00C1140F /* mgl_icf_control_code.h */,
+				2E624A163065797A00C1140F /* mgl_icf_converter.h */,
+				2E624A173065797A00C1140F /* mgl_icf_format.h */,
+				2E624A183065797A00C1140F /* mgl_icf_i_resource.h */,
+				2E624A193065797A00C1140F /* mgl_icf_index_code.h */,
+				2E624A1A3065797A00C1140F /* mgl_icf_string.h */,
+				2E624A1B3065797A00C1140F /* mgl_icf_string_view.h */,
+				2E624A1C3065797A00C1140F /* mgl_icf_types.h */,
+			);
+			path = icf;
+			sourceTree = "<group>";
+		};
 		2E6535F0269D369D007165E4 /* ui */ = {
 			isa = PBXGroup;
 			children = (
@@ -1987,6 +2160,8 @@
 				2E9760AB26BB52BD001BF311 /* common */,
 				2EE0283F2590751B00332B76 /* event */,
 				2E65D1CC25B7BE4B008A435D /* file */,
+				2E6249F53065793C00C1140F /* font */,
+				2E624A0B3065796600C1140F /* icf */,
 				2E392F7D26032BD300870545 /* initialize */,
 				2EE028982597635D00332B76 /* input */,
 				2E9EB33B26E2851A00541322 /* leaderboard */,
@@ -2021,16 +2196,18 @@
 				2E879C1F258684B8004906DF /* common */,
 				2EE028372590750800332B76 /* event */,
 				2E65D1D425B7BE62008A435D /* file */,
+				2E624998306578F800C1140F /* font */,
 				2E879C1425868382004906DF /* hash */,
+				2E624A1D3065797A00C1140F /* icf */,
 				2E392F752603246E00870545 /* initialize */,
 				2EE028882597634200332B76 /* input */,
 				2E9EB33626E2850D00541322 /* leaderboard */,
 				2E879C21258684B8004906DF /* math */,
 				2EBE5E33281C045E005D504D /* memory */,
+				2EBE3A5425725A220002A91E /* mgl.h */,
 				2EBE3A75257260530002A91E /* mgl_application_delegate.h */,
 				2E6BF7232580B02C00590AA2 /* mgl_environment.h */,
 				2EBE3A5525725A220002A91E /* mgl_version.h */,
-				2EBE3A5425725A220002A91E /* mgl.h */,
 				2EBE3AE8257293DF0002A91E /* platform */,
 				2E81FBD02800EB6300F1E752 /* random */,
 				2EBE3AEB257293DF0002A91E /* render */,
@@ -2503,6 +2680,18 @@
 				2EE028D72598899100332B76 /* mgl_keyboard_delegate_event.h in Headers */,
 				2E96F8B52AF533CC00545D06 /* mgl_task_thread.h in Headers */,
 				2E0DD68C25A1D9FF005842ED /* mgl_gamepad_delegate.h in Headers */,
+				2E6249A5306578F800C1140F /* mgl_font_options.h in Headers */,
+				2E6249A6306578F800C1140F /* mgl_font_instance.h in Headers */,
+				2E6249A7306578F800C1140F /* mgl_font_default_renderer.h in Headers */,
+				2E6249A8306578F800C1140F /* mgl_font_i_renderer.h in Headers */,
+				2E6249A9306578F800C1140F /* mgl_font_renderer.h in Headers */,
+				2E6249AA306578F800C1140F /* mgl_font_i_resource.h in Headers */,
+				2E6249AB306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */,
+				2E6249AC306578F800C1140F /* mgl_font_types.h in Headers */,
+				2E6249AD306578F800C1140F /* mgl_font_register.h in Headers */,
+				2E6249AE306578F800C1140F /* mgl_font_resource_ascii.h in Headers */,
+				2E6249AF306578F800C1140F /* mgl_font_storage.h in Headers */,
+				2E6249B0306578F800C1140F /* mgl_font_glyph.h in Headers */,
 				2EDC368B26C334800003178E /* mgl_savedata_chunk_register.h in Headers */,
 				2E9EB33826E2850D00541322 /* mgl_leaderboard_server.h in Headers */,
 				2ECB1AEB25E4A09F004C48F4 /* mgl_locale_module_interface.h in Headers */,
@@ -2575,6 +2764,14 @@
 				2EE02855259300F900332B76 /* mgl_event_handle.h in Headers */,
 				2EA422C629EEFA4200337307 /* mgl_font_glyph.h in Headers */,
 				2E392F902603305500870545 /* mgl_metal_defs.h in Headers */,
+				2E624A2E3065797A00C1140F /* mgl_icf_converter.h in Headers */,
+				2E624A2F3065797A00C1140F /* mgl_icf_string_view.h in Headers */,
+				2E624A303065797A00C1140F /* mgl_icf_control_code.h in Headers */,
+				2E624A313065797A00C1140F /* mgl_icf_types.h in Headers */,
+				2E624A323065797A00C1140F /* mgl_icf_format.h in Headers */,
+				2E624A333065797A00C1140F /* mgl_icf_index_code.h in Headers */,
+				2E624A343065797A00C1140F /* mgl_icf_i_resource.h in Headers */,
+				2E624A353065797A00C1140F /* mgl_icf_string.h in Headers */,
 				2E6BF6C62576C55500590AA2 /* mgl_metal_line_renderer.h in Headers */,
 				2E74094B25C6952D00E1C433 /* mgl_audio_fade.h in Headers */,
 				2E392FE526048CA500870545 /* mgl_matrix4x4.h in Headers */,
@@ -2723,6 +2920,18 @@
 				2ECB1AF225E4A09F004C48F4 /* mgl_locale_info.h in Headers */,
 				2E96F8B62AF533CC00545D06 /* mgl_task_thread.h in Headers */,
 				2ECB1A6E25DFBA1C004C48F4 /* mgl_window_module_default.h in Headers */,
+				2E624999306578F800C1140F /* mgl_font_options.h in Headers */,
+				2E62499A306578F800C1140F /* mgl_font_instance.h in Headers */,
+				2E62499B306578F800C1140F /* mgl_font_default_renderer.h in Headers */,
+				2E62499C306578F800C1140F /* mgl_font_i_renderer.h in Headers */,
+				2E62499D306578F800C1140F /* mgl_font_renderer.h in Headers */,
+				2E62499E306578F800C1140F /* mgl_font_i_resource.h in Headers */,
+				2E62499F306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */,
+				2E6249A0306578F800C1140F /* mgl_font_types.h in Headers */,
+				2E6249A1306578F800C1140F /* mgl_font_register.h in Headers */,
+				2E6249A2306578F800C1140F /* mgl_font_resource_ascii.h in Headers */,
+				2E6249A3306578F800C1140F /* mgl_font_storage.h in Headers */,
+				2E6249A4306578F800C1140F /* mgl_font_glyph.h in Headers */,
 				2E6C3EDC25BFAB55009AC3F0 /* mgl_audio_player.h in Headers */,
 				2E2F51C525DDA08700D1F336 /* mgl_ios_notification_observer.h in Headers */,
 				2ECB1BA125E74479004C48F4 /* mgl_debug_module_interface.h in Headers */,
@@ -2795,6 +3004,14 @@
 				2E6BF6522573485600590AA2 /* mgl_metal_renderer_2d.h in Headers */,
 				2EA422C729EEFA4200337307 /* mgl_font_glyph.h in Headers */,
 				2E9760C426BB69C0001BF311 /* mgl_savedata_server_delegate.h in Headers */,
+				2E624A1E3065797A00C1140F /* mgl_icf_converter.h in Headers */,
+				2E624A1F3065797A00C1140F /* mgl_icf_string_view.h in Headers */,
+				2E624A203065797A00C1140F /* mgl_icf_control_code.h in Headers */,
+				2E624A213065797A00C1140F /* mgl_icf_types.h in Headers */,
+				2E624A223065797A00C1140F /* mgl_icf_format.h in Headers */,
+				2E624A233065797A00C1140F /* mgl_icf_index_code.h in Headers */,
+				2E624A243065797A00C1140F /* mgl_icf_i_resource.h in Headers */,
+				2E624A253065797A00C1140F /* mgl_icf_string.h in Headers */,
 				2E6BF6AE2576B45900590AA2 /* mgl_draw_option_2d.h in Headers */,
 				2EBE3AFC257293DF0002A91E /* mgl_metal_renderer.h in Headers */,
 				2E65D20425B90A4C008A435D /* mgl_result_wrapper.h in Headers */,
@@ -2943,6 +3160,18 @@
 				2EE028D92598899100332B76 /* mgl_keyboard_delegate_event.h in Headers */,
 				2E96F8B72AF533CC00545D06 /* mgl_task_thread.h in Headers */,
 				2E0DD68E25A1D9FF005842ED /* mgl_gamepad_delegate.h in Headers */,
+				2E6249B1306578F800C1140F /* mgl_font_options.h in Headers */,
+				2E6249B2306578F800C1140F /* mgl_font_instance.h in Headers */,
+				2E6249B3306578F800C1140F /* mgl_font_default_renderer.h in Headers */,
+				2E6249B4306578F800C1140F /* mgl_font_i_renderer.h in Headers */,
+				2E6249B5306578F800C1140F /* mgl_font_renderer.h in Headers */,
+				2E6249B6306578F800C1140F /* mgl_font_i_resource.h in Headers */,
+				2E6249B7306578F800C1140F /* mgl_font_resource_rasterized.h in Headers */,
+				2E6249B8306578F800C1140F /* mgl_font_types.h in Headers */,
+				2E6249B9306578F800C1140F /* mgl_font_register.h in Headers */,
+				2E6249BA306578F800C1140F /* mgl_font_resource_ascii.h in Headers */,
+				2E6249BB306578F800C1140F /* mgl_font_storage.h in Headers */,
+				2E6249BC306578F800C1140F /* mgl_font_glyph.h in Headers */,
 				2EDC368D26C334800003178E /* mgl_savedata_chunk_register.h in Headers */,
 				2E9EB33A26E2850D00541322 /* mgl_leaderboard_server.h in Headers */,
 				2ECB1AED25E4A09F004C48F4 /* mgl_locale_module_interface.h in Headers */,
@@ -3015,6 +3244,14 @@
 				2EBE3AFA257293DF0002A91E /* mgl_metal_render_target.h in Headers */,
 				2EA422C829EEFA4200337307 /* mgl_font_glyph.h in Headers */,
 				2E392F922603305500870545 /* mgl_metal_defs.h in Headers */,
+				2E624A263065797A00C1140F /* mgl_icf_converter.h in Headers */,
+				2E624A273065797A00C1140F /* mgl_icf_string_view.h in Headers */,
+				2E624A283065797A00C1140F /* mgl_icf_control_code.h in Headers */,
+				2E624A293065797A00C1140F /* mgl_icf_types.h in Headers */,
+				2E624A2A3065797A00C1140F /* mgl_icf_format.h in Headers */,
+				2E624A2B3065797A00C1140F /* mgl_icf_index_code.h in Headers */,
+				2E624A2C3065797A00C1140F /* mgl_icf_i_resource.h in Headers */,
+				2E624A2D3065797A00C1140F /* mgl_icf_string.h in Headers */,
 				2E6BF6C82576C55500590AA2 /* mgl_metal_line_renderer.h in Headers */,
 				2E74094D25C6952D00E1C433 /* mgl_audio_fade.h in Headers */,
 				2E392FE726048CA500870545 /* mgl_matrix4x4.h in Headers */,
@@ -3175,7 +3412,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2660;
+				LastUpgradeCheck = 2710;
 				TargetAttributes = {
 					2EBE394925723DCF0002A91E = {
 						CreatedOnToolsVersion = 12.2;
@@ -3287,6 +3524,12 @@
 				2E392F7F26032BD300870545 /* mgl_initializer_macos.mm in Sources */,
 				2E1B00502A80CB8300AAD103 /* mgl_file_delegate_nsfile.mm in Sources */,
 				2E2A830925D57A9700CFED4E /* mgl_macos_view_controller.mm in Sources */,
+				2E6249F63065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */,
+				2E6249F73065793C00C1140F /* mgl_font_renderer.cc in Sources */,
+				2E6249F83065793C00C1140F /* mgl_font_storage.cc in Sources */,
+				2E6249F93065793C00C1140F /* mgl_font_default_renderer.cc in Sources */,
+				2E6249FA3065793C00C1140F /* mgl_font_register.cc in Sources */,
+				2E6249FB3065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */,
 				2EF7811F283A2CA300008CDF /* mgl_memory_default_allocator.cc in Sources */,
 				2E3930452604A56800870545 /* mgl_initializer_tvos.mm in Sources */,
 				2E5B5DBE26674CDA008801DA /* mgl_task_node_list.cc in Sources */,
@@ -3305,6 +3548,9 @@
 				2EBE3AE2257293C40002A91E /* mgl_apple_metal_view_controller.mm in Sources */,
 				2EFE411228E5764B00C419FE /* mgl_file_utility.cc in Sources */,
 				2EBE3B1E257294D20002A91E /* rectangle_shader.metal in Sources */,
+				2E624A0F3065796600C1140F /* mgl_icf_string.cc in Sources */,
+				2E624A103065796600C1140F /* mgl_icf_format.cc in Sources */,
+				2E624A113065796600C1140F /* mgl_icf_converter.cc in Sources */,
 				2ECB1B3225E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5EB286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
 				2EC187162F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
@@ -3406,6 +3652,12 @@
 				2E392F8026032BD300870545 /* mgl_initializer_macos.mm in Sources */,
 				2E1B00512A80CB8300AAD103 /* mgl_file_delegate_nsfile.mm in Sources */,
 				2E2A830A25D57A9700CFED4E /* mgl_macos_view_controller.mm in Sources */,
+				2E624A023065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */,
+				2E624A033065793C00C1140F /* mgl_font_renderer.cc in Sources */,
+				2E624A043065793C00C1140F /* mgl_font_storage.cc in Sources */,
+				2E624A053065793C00C1140F /* mgl_font_default_renderer.cc in Sources */,
+				2E624A063065793C00C1140F /* mgl_font_register.cc in Sources */,
+				2E624A073065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */,
 				2EF78120283A2CA300008CDF /* mgl_memory_default_allocator.cc in Sources */,
 				2E3930462604A56800870545 /* mgl_initializer_tvos.mm in Sources */,
 				2E5B5DBF26674CDA008801DA /* mgl_task_node_list.cc in Sources */,
@@ -3424,6 +3676,9 @@
 				2E3F388E25C4006800365654 /* mgl_audio_stream_queue.cc in Sources */,
 				2EFE411328E5764B00C419FE /* mgl_file_utility.cc in Sources */,
 				2EBE3AE3257293C40002A91E /* mgl_apple_metal_view_controller.mm in Sources */,
+				2E624A123065796600C1140F /* mgl_icf_string.cc in Sources */,
+				2E624A133065796600C1140F /* mgl_icf_format.cc in Sources */,
+				2E624A143065796600C1140F /* mgl_icf_converter.cc in Sources */,
 				2ECB1B3325E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5EC286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
 				2EC187142F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
@@ -3525,6 +3780,12 @@
 				2E392F8126032BD300870545 /* mgl_initializer_macos.mm in Sources */,
 				2E1B00522A80CB8300AAD103 /* mgl_file_delegate_nsfile.mm in Sources */,
 				2E2A830B25D57A9700CFED4E /* mgl_macos_view_controller.mm in Sources */,
+				2E6249FC3065793C00C1140F /* mgl_font_resource_ascii.cc in Sources */,
+				2E6249FD3065793C00C1140F /* mgl_font_renderer.cc in Sources */,
+				2E6249FE3065793C00C1140F /* mgl_font_storage.cc in Sources */,
+				2E6249FF3065793C00C1140F /* mgl_font_default_renderer.cc in Sources */,
+				2E624A003065793C00C1140F /* mgl_font_register.cc in Sources */,
+				2E624A013065793C00C1140F /* mgl_font_resource_rasterized.cc in Sources */,
 				2EF78121283A2CA300008CDF /* mgl_memory_default_allocator.cc in Sources */,
 				2E3930472604A56800870545 /* mgl_initializer_tvos.mm in Sources */,
 				2E5B5DC026674CDA008801DA /* mgl_task_node_list.cc in Sources */,
@@ -3543,6 +3804,9 @@
 				2E3F388F25C4006800365654 /* mgl_audio_stream_queue.cc in Sources */,
 				2EFE411428E5764B00C419FE /* mgl_file_utility.cc in Sources */,
 				2EBE3AE4257293C40002A91E /* mgl_apple_metal_view_controller.mm in Sources */,
+				2E624A0C3065796600C1140F /* mgl_icf_string.cc in Sources */,
+				2E624A0D3065796600C1140F /* mgl_icf_format.cc in Sources */,
+				2E624A0E3065796600C1140F /* mgl_icf_converter.cc in Sources */,
 				2ECB1B3425E5950E004C48F4 /* mgl_chrono_module_default.cc in Sources */,
 				2E2ED5ED286B60D50020B5B9 /* mgl_text_converter.cc in Sources */,
 				2EC187122F9A559F00828489 /* mgl_task_focus_stack.cc in Sources */,
@@ -3705,7 +3969,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
@@ -3733,13 +3997,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_macOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -3751,6 +4016,7 @@
 				PRODUCT_NAME = mgl;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				WARNING_CFLAGS = (
@@ -3758,6 +4024,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Debug;
 		};
@@ -3797,7 +4065,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
@@ -3819,13 +4087,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_macOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -3836,6 +4105,7 @@
 				PRODUCT_NAME = mgl;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				WARNING_CFLAGS = (
@@ -3843,6 +4113,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Release;
 		};
@@ -3882,7 +4154,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3908,13 +4180,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_iOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -3927,6 +4200,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				WARNING_CFLAGS = (
@@ -3934,6 +4208,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Debug;
 		};
@@ -3973,7 +4249,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3993,13 +4269,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_iOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -4011,6 +4288,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
@@ -4019,6 +4297,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Release;
 		};
@@ -4058,7 +4338,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4084,12 +4364,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_tvOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -4102,7 +4384,7 @@
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 12.1;
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
 				WARNING_CFLAGS = (
@@ -4110,6 +4392,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Debug;
 		};
@@ -4149,7 +4433,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.18;
+				CURRENT_PROJECT_VERSION = 1.1.19;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4169,12 +4453,14 @@
 				HEADER_SEARCH_PATHS = ../../include/;
 				INFOPLIST_FILE = mgl_tvOS/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.18;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.1.19;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -4186,7 +4472,7 @@
 				SDKROOT = appletvos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 3;
-				TVOS_DEPLOYMENT_TARGET = 12.1;
+				TVOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_TVOS_DEPLOYMENT_TARGET)";
 				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
@@ -4195,6 +4481,8 @@
 					"-Wconversion",
 					"-Wextra",
 				);
+				WATCHOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_WATCHOS_DEPLOYMENT_TARGET)";
+				XROS_DEPLOYMENT_TARGET = "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)";
 			};
 			name = Release;
 		};

@@ -39,8 +39,8 @@ public:
     static_assert(std::is_integral_v<IndexType>, "IndexType must be integral value.");
 
     // コピーは禁止
-    Array2D(Array2D &) = delete;
-    Array2D &operator=(Array2D &) = delete;
+    Array2D(const Array2D &) = delete;
+    Array2D &operator=(const Array2D &) = delete;
 
     /* ------------------------------------------------------------------------- */
     /*!

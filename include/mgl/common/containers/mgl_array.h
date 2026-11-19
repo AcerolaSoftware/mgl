@@ -40,8 +40,8 @@ public:
     static_assert(std::is_integral_v<IndexType>, "IndexType must be integral value.");
 
     // コピーは禁止
-    Array(Array &) = delete;
-    Array &operator=(Array &) = delete;
+    Array(const Array &) = delete;
+    Array &operator=(const Array &) = delete;
 
     /* ------------------------------------------------------------------------- */
     /*!

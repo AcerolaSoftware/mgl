@@ -335,21 +335,6 @@ void AppleGCGamepadDelegate::OnConnect(GCController *controller) noexcept
                 return;
         }
 
-        // メニューボタンの直接読み取りに対応していない場合，コールバック関数を登録する
-        if (!IsAvailable(AvailableFlag::MFiReadMenuButton))
-        {
-            controller.controllerPausedHandler = ^(GCController *controller)
-            {
-                for (auto &gamepad : _gamepads)
-                {
-                    if ([gamepad.controller isEqual:controller])
-                    {
-                        gamepad.isRequestedPause = true;
-                    }
-                }
-            };
-        }
-
         gamepad.controller = controller;
         gamepad.state->RequestsActivate(type, PadPriority::High, deviceInfo);
         
@@ -377,8 +362,6 @@ void AppleGCGamepadDelegate::OnDisconnect(GCController *controller) noexcept
             break;
         }
     }
-
-    controller.controllerPausedHandler = nil;
 }
 
 

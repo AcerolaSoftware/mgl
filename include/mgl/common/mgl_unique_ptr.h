@@ -40,8 +40,8 @@ public:
     }
 
     // コピーは禁止
-    UniquePtr(UniquePtr &) = delete;
-    UniquePtr &operator=(UniquePtr &) = delete;
+    UniquePtr(const UniquePtr &) = delete;
+    UniquePtr &operator=(const UniquePtr &) = delete;
 
     /* ------------------------------------------------------------------------- */
     /*!

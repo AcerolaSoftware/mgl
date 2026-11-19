@@ -99,9 +99,9 @@ static const size_t kDynamicBufferSize = 8 * 1024 * 1024;   //!< 動的バッフ
             
     // デフォルトのライブラリを読み込み
     NSBundle *bundle = [NSBundle bundleForClass:[self class]];
-    NSString *libPath = [bundle pathForResource:@"default" ofType:@"metallib"];
+    NSURL *libPath = [NSURL URLWithString:[bundle pathForResource:@"default" ofType:@"metallib"]];
     NSError *error = nil;
-    _defaultLibrary = [_device newLibraryWithFile:libPath error:&error];
+    _defaultLibrary = [_device newLibraryWithURL:libPath error:&error];
     if (_defaultLibrary == nil)
     {
         NSLog(@"[Renderer] Failed to load default library: %@", error);
