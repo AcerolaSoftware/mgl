@@ -14,6 +14,7 @@
 #include <memory>
 #include <type_traits>
 
+#include <mgl/common/mgl_false_v.h>
 #include <mgl/memory/mgl_memory.h>
 #include <mgl/stl/mgl_stl_memory.h>
 
@@ -311,7 +312,7 @@ private:
      *  \param[in]  ptr     設定するポインタ
      */
     /* ------------------------------------------------------------------------- */
-    constexpr UniquePtr(T *ptr) noexcept
+    explicit constexpr UniquePtr(T *ptr) noexcept
         : _ptr(ptr)
     {
     }
@@ -381,7 +382,7 @@ private:
         // それ以外は不適格
         else
         {
-            static_assert(std::false_type::value, "Initializer must be U& type argument and bool or void value returns.");
+            static_assert(kFalse<U>, "Initializer must be U& type argument and bool or void value returns.");
             return false;
         }
     }
@@ -395,14 +396,14 @@ private:
 template <class T>
 class UniquePtr<T[]>
 {
-    static_assert(false, "MGL::UniquePtr cannot specification array type.");
+    static_assert(kFalse<T>, "MGL::UniquePtr cannot specification array type.");
 };
 
 // サイズ付きの配列も扱えない
 template <class T, size_t n>
 class UniquePtr<T[n]>
 {
-    static_assert(false, "MGL::UniquePtr cannot specification sized array type.");
+    static_assert(kFalse<T>, "MGL::UniquePtr cannot specification sized array type.");
 };
 }    // namespace MGL
 

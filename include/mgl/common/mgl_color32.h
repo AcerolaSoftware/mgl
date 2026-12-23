@@ -58,10 +58,10 @@ struct Color32
      */
     /* ------------------------------------------------------------------------- */
     constexpr Color32(uint32_t rgba) noexcept
-        : red(static_cast<uint8_t>(rgba >> 24))
-        , green(static_cast<uint8_t>((rgba >> 16) & 0xFF))
-        , blue((static_cast<uint8_t>(rgba >> 8) & 0xFF))
-        , alpha(static_cast<uint8_t>(rgba & 0xFF))
+        : red(static_cast<uint8_t>(rgba >> 24u))
+        , green(static_cast<uint8_t>((rgba >> 16u) & 0xFFu))
+        , blue((static_cast<uint8_t>(rgba >> 8u) & 0xFFu))
+        , alpha(static_cast<uint8_t>(rgba & 0xFFu))
     {}
 
     /* ------------------------------------------------------------------------- */

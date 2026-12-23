@@ -38,7 +38,7 @@ public:
      *  \param[in]  code    文字の値
      */
     /* ------------------------------------------------------------------------- */
-    constexpr Character(uint32_t code) noexcept
+    explicit constexpr Character(uint32_t code) noexcept
         : _code(code)
     {
     }

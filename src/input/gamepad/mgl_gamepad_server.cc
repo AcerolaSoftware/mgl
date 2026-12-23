@@ -301,8 +301,7 @@ void GamepadServer::LeaveAll() noexcept
 /* ------------------------------------------------------------------------- */
 const PadState &GamepadServer::GetPadState(PadEntry entry) noexcept
 {
-    const std::scoped_lock lockPadState(_mutexPadStates);
-    const std::scoped_lock lockEntry(_mutexEntry);
+    const std::scoped_lock lock(_mutexPadStates, _mutexEntry);
 
     // Any指定: エントリーの有無に関わらず入力のあるゲームパッドを返す
     if (entry == PadEntry::Any)

@@ -26,7 +26,7 @@ public:
         None,          //!< なし
         File,          //!< ファイル
         MemoryData,    //!< メモリ上のデータ
-        Invalid        //!< 不正なデータ
+        Invalid,       //!< 不正なデータ
     };
 
     //! エラータイプ
@@ -55,7 +55,7 @@ public:
      *  \param[in]  filePath  クリップデータのファイルのパス
      */
     /* ------------------------------------------------------------------------- */
-    ClipData(const File::PathView &filePath) noexcept
+    explicit ClipData(const File::PathView &filePath) noexcept
         : _dataType(DataType::File)
         , _filePath(filePath)
         , _errorType(ErrorType::None)
@@ -68,7 +68,7 @@ public:
      *  \param[in]  data  クリップデータ
      */
     /* ------------------------------------------------------------------------- */
-    ClipData(const STL::vector<std::byte> &data) noexcept
+    explicit ClipData(const STL::vector<std::byte> &data) noexcept
         : _dataType(DataType::MemoryData)
         , _data(data)
         , _errorType(ErrorType::None)

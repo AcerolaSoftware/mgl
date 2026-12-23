@@ -23,7 +23,7 @@ class EventDelegate;
 class EventContext
 {
 public:
-    EventContext(EventListener *listener) noexcept;
+    explicit EventContext(EventListener *listener) noexcept;
     EventContext(EventListener *listener, EventDelegate *delegate) noexcept;
 
     /* ------------------------------------------------------------------------- */

@@ -37,7 +37,7 @@ public:
      *  \param[in]  argument    引数
      */
     /* ------------------------------------------------------------------------- */
-    constexpr ControlCode(ControlNumber number, uint8_t argument = 0) noexcept
+    explicit constexpr ControlCode(ControlNumber number, uint8_t argument = 0) noexcept
         : _code(Make(number, argument))
     {
     }

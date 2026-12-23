@@ -22,7 +22,7 @@ struct FormatOptions
     {
         Decimal,         //!< 10進数（デフォルト）
         UpperCaseHex,    //!< 大文字の16進数
-        LowerCaseHex     //!< 小文字の16進数
+        LowerCaseHex,    //!< 小文字の16進数
     };
 
     bool isValid{false};                                             //!< オプションの有効フラグ

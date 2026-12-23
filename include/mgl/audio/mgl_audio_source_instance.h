@@ -174,7 +174,7 @@ private:
     {
         Standby,    //!< スタンバイ
         Play,       //!< 再生中
-        Remove      //!< 削除要求済み
+        Remove,     //!< 削除要求済み
     };
     std::atomic<Status> _status{Status::Standby};
 

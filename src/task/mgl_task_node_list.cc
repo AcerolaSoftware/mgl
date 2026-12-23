@@ -36,7 +36,7 @@ STL::unique_ptr<NodeList> &NodeList::GetInstanceRef() noexcept
 bool NodeList::Initialize(uint32_t capacity, const InitializeDescriptor &descriptor) noexcept
 {
     // 引数チェック
-    if ((capacity == 0) || (descriptor.stageSettings.empty()))
+    if (capacity == 0 || descriptor.stageSettings.empty())
     {
         return false;
     }

@@ -101,7 +101,7 @@ bool WaveLoader::Open(const File::PathView &path) noexcept
             }
         }
     }
-    catch (const File::Exception &fileException)
+    catch ([[maybe_unused]] const File::Exception &fileException)
     {
         MGL_ERROR(fileException.what());
         return false;
@@ -181,7 +181,7 @@ size_t WaveLoader::GetSample(void *buffer, size_t bufferSize) noexcept
 
         return readSize;
     }
-    catch (const File::Exception &fileException)
+    catch ([[maybe_unused]] const File::Exception &fileException)
     {
         MGL_ERROR(fileException.what());
         return 0;
@@ -240,7 +240,7 @@ size_t WaveLoader::GetSampleWithConvert(float *buffer, size_t bufferSize) noexce
         // 実際に読み込んだサイズを算出して返す
         return readSize / _format.blockSize * destBlockSize;
     }
-    catch (const File::Exception &fileException)
+    catch ([[maybe_unused]] const File::Exception &fileException)
     {
         MGL_ERROR(fileException.what());
         return 0;

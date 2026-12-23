@@ -707,6 +707,9 @@
 		2E9760C326BB69C0001BF311 /* mgl_savedata_server_delegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9760B926BB69C0001BF311 /* mgl_savedata_server_delegate.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E9760C426BB69C0001BF311 /* mgl_savedata_server_delegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9760B926BB69C0001BF311 /* mgl_savedata_server_delegate.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E9760C526BB69C0001BF311 /* mgl_savedata_server_delegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9760B926BB69C0001BF311 /* mgl_savedata_server_delegate.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2E9D168030D7ADDD0029FFA1 /* mgl_false_v.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9D167F30D7ADDD0029FFA1 /* mgl_false_v.h */; };
+		2E9D168130D7ADDD0029FFA1 /* mgl_false_v.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9D167F30D7ADDD0029FFA1 /* mgl_false_v.h */; };
+		2E9D168230D7ADDD0029FFA1 /* mgl_false_v.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9D167F30D7ADDD0029FFA1 /* mgl_false_v.h */; };
 		2E9EB33826E2850D00541322 /* mgl_leaderboard_server.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9EB33726E2850D00541322 /* mgl_leaderboard_server.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E9EB33926E2850D00541322 /* mgl_leaderboard_server.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9EB33726E2850D00541322 /* mgl_leaderboard_server.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		2E9EB33A26E2850D00541322 /* mgl_leaderboard_server.h in Headers */ = {isa = PBXBuildFile; fileRef = 2E9EB33726E2850D00541322 /* mgl_leaderboard_server.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -1338,6 +1341,7 @@
 		2E9760B726BB69C0001BF311 /* mgl_savedata_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_savedata_defs.h; sourceTree = "<group>"; };
 		2E9760B826BB69C0001BF311 /* mgl_savedata_server.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_savedata_server.h; sourceTree = "<group>"; };
 		2E9760B926BB69C0001BF311 /* mgl_savedata_server_delegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_savedata_server_delegate.h; sourceTree = "<group>"; };
+		2E9D167F30D7ADDD0029FFA1 /* mgl_false_v.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mgl_false_v.h; sourceTree = "<group>"; };
 		2E9EB33726E2850D00541322 /* mgl_leaderboard_server.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_leaderboard_server.h; sourceTree = "<group>"; };
 		2E9EB33C26E2851A00541322 /* mgl_leaderboard_server.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mgl_leaderboard_server.cc; sourceTree = "<group>"; };
 		2E9EB34026E2972500541322 /* mgl_leaderboard_defs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mgl_leaderboard_defs.h; sourceTree = "<group>"; };
@@ -2027,6 +2031,7 @@
 				2E879C20258684B8004906DF /* mgl_color.h */,
 				2E074C6A29CF84BB0049053F /* mgl_color_xterm.h */,
 				2E074C6B29CF84BB0049053F /* mgl_color32.h */,
+				2E9D167F30D7ADDD0029FFA1 /* mgl_false_v.h */,
 				2ECD13212DD09CD700BD6C75 /* mgl_range.h */,
 				2E65D20225B90A4C008A435D /* mgl_result_wrapper.h */,
 				2EE027EA258A149B00332B76 /* mgl_singleton.h */,
@@ -2708,6 +2713,7 @@
 				2E56CDD52DA1A0AF004FED74 /* mgl_unique_ptr.h in Headers */,
 				2EBE5E37281C045E005D504D /* mgl_memory_default_allocator.h in Headers */,
 				2EB7D57B2E2116D900548790 /* mgl_memory_utility.h in Headers */,
+				2E9D168130D7ADDD0029FFA1 /* mgl_false_v.h in Headers */,
 				2E6BF69F2576569900590AA2 /* mgl_metal_rectangle_renderer.h in Headers */,
 				2EE1D71B2A57AD3C001B8C44 /* mgl_ui_event_context.h in Headers */,
 				2E65D1D925B7BE62008A435D /* mgl_file_defs.h in Headers */,
@@ -2948,6 +2954,7 @@
 				2E56CDD42DA1A0AF004FED74 /* mgl_unique_ptr.h in Headers */,
 				2EBE5E3B281C045E005D504D /* mgl_memory.h in Headers */,
 				2EB7D57D2E2116D900548790 /* mgl_memory_utility.h in Headers */,
+				2E9D168230D7ADDD0029FFA1 /* mgl_false_v.h in Headers */,
 				2EE028652593175C00332B76 /* mgl_event_register_list.h in Headers */,
 				2EE1D71C2A57AD3C001B8C44 /* mgl_ui_event_context.h in Headers */,
 				2E5B5D81265E48DF008801DA /* mgl_font_option.h in Headers */,
@@ -3188,6 +3195,7 @@
 				2E56CDD32DA1A0AF004FED74 /* mgl_unique_ptr.h in Headers */,
 				2EBE5E39281C045E005D504D /* mgl_memory_default_allocator.h in Headers */,
 				2EB7D57C2E2116D900548790 /* mgl_memory_utility.h in Headers */,
+				2E9D168030D7ADDD0029FFA1 /* mgl_false_v.h in Headers */,
 				2EE0283B2590750800332B76 /* mgl_event.h in Headers */,
 				2EE1D71D2A57AD3C001B8C44 /* mgl_ui_event_context.h in Headers */,
 				2E65D1DB25B7BE62008A435D /* mgl_file_defs.h in Headers */,
@@ -3412,7 +3420,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2710;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					2EBE394925723DCF0002A91E = {
 						CreatedOnToolsVersion = 12.2;
@@ -3969,7 +3977,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
@@ -4004,7 +4012,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -4065,7 +4073,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
@@ -4094,7 +4102,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -4154,7 +4162,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4187,7 +4195,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -4249,7 +4257,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4276,7 +4284,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -4338,7 +4346,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4371,7 +4379,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -4433,7 +4441,7 @@
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1.1.19;
+				CURRENT_PROJECT_VERSION = 1.1.20;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -4460,7 +4468,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				MARKETING_VERSION = 1.1.19;
+				MARKETING_VERSION = 1.1.20;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 c++17";
 				MTL_ENABLE_DEBUG_INFO = NO;

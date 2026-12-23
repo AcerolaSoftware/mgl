@@ -49,6 +49,7 @@ private:
 
     static void OnEventSuspend(void *callbackArg, void *notifyArg) noexcept;
     static void OnEventResume(void *callbackArg, void *notifyArg) noexcept;
+    static void TryResume(int32_t remainingCount, uint32_t generation) noexcept;
 };
 
 }    // namespace MGL::Audio

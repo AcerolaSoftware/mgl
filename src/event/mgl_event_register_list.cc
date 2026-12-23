@@ -187,8 +187,7 @@ bool RegisterList::IsSameThread() const noexcept
 /* ------------------------------------------------------------------------- */
 void RegisterList::ApplyTemporaryRegisterList() noexcept
 {
-    const std::scoped_lock temporaryListLock(_temporaryListMutex);
-    const std::scoped_lock activeListLock(_activeListMutex);
+    const std::scoped_lock lock(_temporaryListMutex, _activeListMutex);
 
     for (auto &item : _temporaryRegisterList)
     {
@@ -204,8 +203,7 @@ void RegisterList::ApplyTemporaryRegisterList() noexcept
 /* ------------------------------------------------------------------------- */
 void RegisterList::ApplyTemporaryUnregisterList() noexcept
 {
-    const std::scoped_lock temporaryListLock(_temporaryListMutex);
-    const std::scoped_lock _activeListLock(_activeListMutex);
+    const std::scoped_lock lock(_temporaryListMutex, _activeListMutex);
 
     for (auto &unregisterHandle : _temporaryUnregisterList)
     {

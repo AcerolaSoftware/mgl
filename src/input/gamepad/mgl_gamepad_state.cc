@@ -198,7 +198,7 @@ void PadState::ApplyLeftStickToDPad() noexcept
         { 1.04719f, PadButtonFlags(PadButton::AnalogRight) | PadButton::AnalogUp},
         { 2.09439f, PadButtonFlags(PadButton::AnalogUp)},
         { 2.61799f, PadButtonFlags(PadButton::AnalogUp) | PadButton::AnalogLeft},
-        { 3.2f,     PadButtonFlags(PadButton::AnalogLeft)}
+        { 3.2f,     PadButtonFlags(PadButton::AnalogLeft)},
     };
 
 

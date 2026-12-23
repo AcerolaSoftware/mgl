@@ -17,10 +17,34 @@ namespace MGL::Audio
 {
 namespace
 {
-#if defined(MGL_TARGET_IOS)
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
 constexpr int kResumeRetryCount = 20;   // オーディオ再開の試行回数
 #endif
 constexpr size_t kRenderingBufferCount = 16; // 再生に使用するバッファの最大数
+
+
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+
+//! イベントなどのオーディオセッションキューが使用するワークデータ
+struct AudioSessionQueueWork
+{
+    AppleCoreAudioRenderer *renderer{nullptr};  //!< オーディオレンダラのポインタ
+    uint32_t eventGeneration{0};                //!< イベント通知を識別するための世代番号
+};
+AudioSessionQueueWork sAudioSessionQueueWork;
+
+/* ------------------------------------------------------------------------- */
+/*!
+ *  \brief      オーディオセッションキューの取得
+ *  \return     オーディオセッションキュー
+ */
+/* ------------------------------------------------------------------------- */
+dispatch_queue_t GetAudioSessionQueue() noexcept
+{
+    static dispatch_queue_t queue = dispatch_queue_create("mgl.audio.session", DISPATCH_QUEUE_SERIAL);
+    return queue;
+}
+#endif
 }
 /* ------------------------------------------------------------------------- */
 /*!
@@ -37,7 +61,6 @@ AppleCoreAudioRenderer::AppleCoreAudioRenderer() noexcept
 {
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      デストラクタ
@@ -45,6 +68,16 @@ AppleCoreAudioRenderer::AppleCoreAudioRenderer() noexcept
 /* ------------------------------------------------------------------------- */
 AppleCoreAudioRenderer::~AppleCoreAudioRenderer() noexcept
 {
+    // イベントなどのオーディオセッションキューが使用するワークを破棄
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+    dispatch_sync(GetAudioSessionQueue(),
+    ^{
+        auto &work = sAudioSessionQueueWork;
+        work.renderer = nullptr;
+        ++work.eventGeneration;
+    });
+#endif
+    
     if (_isInitialize)
     {
         AudioOutputUnitStop(_outUnit);
@@ -53,7 +86,6 @@ AppleCoreAudioRenderer::~AppleCoreAudioRenderer() noexcept
         _isInitialize = false;
     }
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -80,8 +112,11 @@ bool AppleCoreAudioRenderer::Initialize(InitializeMode initMode, RenderingFuncti
     AVAudioSession *session = [AVAudioSession sharedInstance];
     [session setCategory:AVAudioSessionCategoryAmbient
                    error:nil];
-    [session setActive:YES
-                 error:nil];
+    dispatch_async(GetAudioSessionQueue(),
+    ^{
+        [AVAudioSession.sharedInstance setActive:YES
+                                           error:nil];
+    });
 #endif
     
     // オーディオユニットの取得
@@ -130,7 +165,13 @@ bool AppleCoreAudioRenderer::Initialize(InitializeMode initMode, RenderingFuncti
         case InitializeMode::Sample22k1ch:
             return false;
 
+        // システムデフォルトはmacOSのみ有効で、iOS、tvOSは非対応。
         case InitializeMode::SystemDefault:
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+            return false;
+#else
+            break;
+#endif
         default:
             break;
     }
@@ -183,11 +224,18 @@ bool AppleCoreAudioRenderer::Initialize(InitializeMode initMode, RenderingFuncti
     _outputFormat.bitsPerSample = _outputFormatASBD.mBitsPerChannel;
     _outputFormat.channelCount = _outputFormatASBD.mChannelsPerFrame;
 
+    // イベントなどのオーディオセッションキューが使用するワークを初期化
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+    dispatch_sync(GetAudioSessionQueue(),
+    ^{
+        sAudioSessionQueueWork.renderer = this;
+    });
+#endif
+ 
     _isInitialize = true;
     
     return true;
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -235,7 +283,6 @@ OSStatus AppleCoreAudioRenderer::renderCallback(
     return noErr;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
  *  \brief      オーディオの中断コールバック
@@ -246,23 +293,26 @@ OSStatus AppleCoreAudioRenderer::renderCallback(
  *      停止させる必要があるため，その処理のためのコールバック関数．
  */
 /* ------------------------------------------------------------------------- */
-void AppleCoreAudioRenderer::OnEventSuspend(void *callbackArg, [[maybe_unused]] void *notifyArg) noexcept
+void AppleCoreAudioRenderer::OnEventSuspend([[maybe_unused]] void *callbackArg, [[maybe_unused]] void *notifyArg) noexcept
 {
-#if defined(MGL_TARGET_IOS)
-    auto *thisPtr = static_cast<AppleCoreAudioRenderer *>(callbackArg);
-    
-    if (thisPtr->_isInitialize)
-    {
-        [AVAudioSession.sharedInstance setActive:NO
-                                           error:nil];
-        
-        AudioOutputUnitStop(thisPtr->_outUnit);
-    }
-#else
-    (void)callbackArg;
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+    // Note:
+    //  この処理が呼び出された時点では既に無効化されているらしく、本来は不要らしい。
+    //  念の為に残しておくが、ここでエラーが通知されたとしてもそれは正常である可能性が高い。
+
+    dispatch_async(GetAudioSessionQueue(),
+    ^{
+        auto &work = sAudioSessionQueueWork;
+        if (work.renderer != nullptr)
+        {
+            ++work.eventGeneration;
+            AudioOutputUnitStop(work.renderer->_outUnit);
+            [AVAudioSession.sharedInstance setActive:NO
+                                               error:nil];
+        }
+    });
 #endif
 }
-
 
 /* ------------------------------------------------------------------------- */
 /*!
@@ -271,38 +321,61 @@ void AppleCoreAudioRenderer::OnEventSuspend(void *callbackArg, [[maybe_unused]] 
  *  \param[in]  notifyArg       未使用
  */
 /* ------------------------------------------------------------------------- */
-void AppleCoreAudioRenderer::OnEventResume(void *callbackArg, [[maybe_unused]] void *notifyArg) noexcept
+void AppleCoreAudioRenderer::OnEventResume([[maybe_unused]] void *callbackArg, [[maybe_unused]] void *notifyArg) noexcept
 {
-#if defined(MGL_TARGET_IOS)
-    auto *thisPtr = static_cast<AppleCoreAudioRenderer *>(callbackArg);
-    
-    if (thisPtr->_isInitialize)
-    {
-        auto *session = AVAudioSession.sharedInstance;
-        
-        [session setCategory:AVAudioSessionCategoryAmbient
-                       error:nil];
-
-        // 通知されてからアクティベート可能になるまでに若干のラグがあるらしく，直後に行うと稀に失敗するため，
-        // アクティベートが完了するまで試行を繰り返す．
-        // （もうちょっと良いやり方がありそうだが，復帰直後に行わないと正常に再開できないらしい）
-        for (int tryCount = 0; tryCount < kResumeRetryCount; ++tryCount)
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+    dispatch_async(GetAudioSessionQueue(),
+    ^{
+        auto &work = sAudioSessionQueueWork;
+        if (work.renderer != nullptr)
         {
-            sleep(1);
-            NSError *error;
-            [session setActive:YES
-                         error:&error];
-            if (error == nil)
-            {
-                AudioOutputUnitStart(thisPtr->_outUnit);
-                return;
-            }
+            [AVAudioSession.sharedInstance setCategory:AVAudioSessionCategoryAmbient
+                                                 error:nil];
+            const auto generation = ++work.eventGeneration;
+            TryResume(kResumeRetryCount, generation);
         }
-        
-        NSLog(@"[MGL-Audio] Warning: Failed to resume audio.");
+    });
+#endif
+}
+
+/* ------------------------------------------------------------------------- */
+/*!
+ *  \brief      オーディオの再開試行処理
+ *  \param[in]  remainingCount  残り試行回数
+ *  \param[in]  generation      扱う通知の世代番号
+ */
+/* ------------------------------------------------------------------------- */
+void AppleCoreAudioRenderer::TryResume(int32_t remainingCount, uint32_t generation) noexcept
+{
+#if defined(MGL_TARGET_IOS) || defined(MGL_TARGET_TVOS)
+    auto *renderer = sAudioSessionQueueWork.renderer;
+ 
+    // レンダラが無効 or 異なる通知が届いた場合は破棄する
+    if ((renderer == nullptr) || (sAudioSessionQueueWork.eventGeneration != generation))
+    {
+        return;
     }
+
+    // オーディオセッションのアクティベート
+    if ([AVAudioSession.sharedInstance setActive:YES error:nil])
+    {
+        AudioOutputUnitStart(renderer->_outUnit);
+        return;
+    }
+
+    // 試行回数が尽きたら失敗
+    if (--remainingCount <= 0)
+    {
+        NSLog(@"[MGL-Audio] Warning: Failed to resume audio.");
+        return;
+    }
+
+    // 非同期でリトライをキューイング
+    const auto time = dispatch_time(DISPATCH_TIME_NOW, static_cast<int64_t>(NSEC_PER_SEC));
+    dispatch_after(time, GetAudioSessionQueue(), ^{TryResume(remainingCount, generation);});
 #else
-    (void)callbackArg;
+    (void)remainingCount;
+    (void)generation;
 #endif
 }
 }   // namespace MGL::Audio

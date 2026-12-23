@@ -48,7 +48,7 @@ enum class OpenMode : uint8_t
 {
     None,    //!< 無効
     Read,    //!< 読み込み
-    Write    //!< 書き込み
+    Write,   //!< 書き込み
 };
 
 //! マウント時のアクセスタイプ
@@ -63,7 +63,7 @@ enum class SeekType : uint8_t
 {
     Top,       //!< 先頭から
     End,       //!< 末尾から
-    Current    //!< 現在の位置から
+    Current,   //!< 現在の位置から
 };
 
 //! エラー定義

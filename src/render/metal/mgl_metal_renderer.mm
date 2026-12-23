@@ -32,6 +32,7 @@ static const size_t kDynamicBufferSize = 8 * 1024 * 1024;   //!< 動的バッフ
     matrix_float4x4 _orthogonalProjectionMatrix;        //!< 平行投影行列
     id<MTLBuffer>   _orthogonalProjectionMatrixBuffer;  //!< 平行投影行列のリソースバッファ
     bool            _isChangedDrawableSize;             //!< Drawableのサイズに変更があったかのフラグ
+    bool            _shouldNotifyDrawableSize;          //!< Drawableのサイズの通知が必要かのフラグ
     
     //! パイプラインステートの種類
     enum
@@ -146,6 +147,7 @@ static const size_t kDynamicBufferSize = 8 * 1024 * 1024;   //!< 動的バッフ
 
     // その他の変数を初期化
     _isChangedDrawableSize = true;
+    _shouldNotifyDrawableSize = true;
     _currentRenderTarget = nil;
     _mainRenderTargetPixelFormat = mtkView.colorPixelFormat;
     s_SharedInstance = self;
@@ -528,6 +530,7 @@ drawableSizeWillChange:(CGSize)size
     _orthogonalProjectionMatrix.columns[3] = simd_make_float4(-1.0f, 1.0f, 0.0f, 1.0f);
 
     _isChangedDrawableSize = true;
+    _shouldNotifyDrawableSize = true;
 }
 
 
@@ -545,12 +548,16 @@ drawableSizeWillChange:(CGSize)size
         // 平行投影行列を作り直す
         _orthogonalProjectionMatrixBuffer = [self newPrivateBufferWithBytes:&_orthogonalProjectionMatrix
                                                                      length:sizeof(matrix_float4x4)];
-        
+        _isChangedDrawableSize = false;
+    }
+    if (_shouldNotifyDrawableSize)
+    {
         // クライアントサイズ変更のイベント通知
         MGL::Vector2 newSize(static_cast<float>(_viewport.width), static_cast<float>(_viewport.height));
-        MGL::Event::Notify(MGL::Event::NotifyType::ChangeClientSize, &newSize);
-        
-        _isChangedDrawableSize = false;
+        if (MGL::Event::Notify(MGL::Event::NotifyType::ChangeClientSize, &newSize))
+        {
+            _shouldNotifyDrawableSize = false;
+        }
     }
     
     // 描画の準備

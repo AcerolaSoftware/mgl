@@ -16,6 +16,7 @@
 #include <type_traits>
 #include <utility>
 
+#include <mgl/common/mgl_false_v.h>
 #include <mgl/common/mgl_range.h>
 #include <mgl/memory/mgl_memory.h>
 #include <mgl/memory/mgl_memory_utility.h>
@@ -321,7 +322,7 @@ public:
             }
             else
             {
-                static_assert(std::false_type::value, "Write function is not matching arguments.");
+                static_assert(kFalse<Body>, "Write function is not matching arguments.");
                 return false;
             }
         }
@@ -716,7 +717,7 @@ private:
         // それ以外は不適格
         else
         {
-            static_assert(std::false_type::value, "Loop body is not matching arguments.");
+            static_assert(kFalse<LoopBody>, "Loop body is not matching arguments.");
             return false;
         }
     }
@@ -759,7 +760,7 @@ private:
         // それ以外は不適格
         else
         {
-            static_assert(std::false_type::value, "Loop body is not matching arguments.");
+            static_assert(kFalse<LoopBody>, "Loop body is not matching arguments.");
             return false;
         }
     }

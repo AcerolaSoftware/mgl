@@ -61,7 +61,7 @@ public:
         }
         _renderer2D = std::move(renderer2D);
 
-        initializer.MakeTextureLoader(*(_textureStorage.get()));
+        initializer.MakeTextureLoader(*_textureStorage.get());
 
         return true;
     }
@@ -96,7 +96,7 @@ public:
     /* ------------------------------------------------------------------------- */
     TextureStorage &GetTextureStorage() noexcept
     {
-        return *(_textureStorage.get());
+        return *_textureStorage.get();
     }
 
     /* ------------------------------------------------------------------------- */

@@ -53,7 +53,7 @@ struct AchievementData
      *  \param[in]  max_    値の最大値（タイプが整数値の場合のみ使用）
      */
     /* ------------------------------------------------------------------------- */
-    constexpr AchievementData(ValueType type_, uint32_t max_ = 0) noexcept
+    explicit constexpr AchievementData(ValueType type_, uint32_t max_ = 0) noexcept
         : type(type_)
         , max(max_)
     {

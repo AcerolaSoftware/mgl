@@ -23,7 +23,7 @@ namespace MGL::Savedata
 enum class AccessType : uint8_t
 {
     Save,    //!< セーブ
-    Load     //!< ロード
+    Load,    //!< ロード
 };
 
 //! セーブデータ識別子
@@ -52,7 +52,7 @@ enum class Error : uint8_t
     FailedToFileAccess,    //!< ファイルアクセスの際にエラーが発生
     MarkerNotMatching,     //!< マーカーの不一致
     FailedToChunkParse,    //!< チャンクのパースに失敗
-    Unknown                //!< 不明
+    Unknown,               //!< 不明
 };
 
 //! リクエスト情報

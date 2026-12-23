@@ -1091,5 +1091,8 @@
     <ClInclude Include="..\..\..\..\include\mgl\task\mgl_task_instance_info.h">
       <Filter>ヘッダー ファイル\task</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_false_v.h">
+      <Filter>ヘッダー ファイル\common</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

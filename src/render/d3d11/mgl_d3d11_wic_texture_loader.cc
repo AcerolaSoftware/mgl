@@ -104,7 +104,7 @@ bool WICTextureLoader::Load(Render::TextureResource &textureResource, const File
         size = file.Read(buffer.get(), size);
         return Load(textureResource, buffer.get(), size);
     }
-    catch (const File::Exception &fileException)
+    catch ([[maybe_unused]] const File::Exception &fileException)
     {
         MGL_ERROR(fileException.what());
         return false;

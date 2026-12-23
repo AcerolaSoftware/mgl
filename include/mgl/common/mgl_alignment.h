@@ -24,7 +24,7 @@ struct Alignment
     {
         Left,       //!< 左
         Center,     //!< 中央
-        Right       //!< 右
+        Right,      //!< 右
     };
 
     //! 垂直方向の配置
@@ -32,7 +32,7 @@ struct Alignment
     {
         Top,        //!< 上
         Middle,     //!< 中央
-        Bottom      //!< 下
+        Bottom,     //!< 下
     };
 
     Horizontal horizontal;  //!< 水平方向の配置情報

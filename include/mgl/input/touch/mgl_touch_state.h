@@ -23,7 +23,7 @@ constexpr size_t kMultiTouchCount = 5;
 //! タッチ識別番号の型
 enum class TouchID : uint32_t
 {
-    Invalid = 0xFFFFFFFF    //!< 無効値
+    Invalid = 0xFFFFFFFF,   //!< 無効値
 };
 
 //! TouchIDのプリインクリメントのオーバーロード

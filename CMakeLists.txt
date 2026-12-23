@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(mgl
-    VERSION 1.1.19
+    VERSION 1.1.20
     HOMEPAGE_URL https://acerola-software.jp/mgl-docs/ja/
     LANGUAGES CXX)
 

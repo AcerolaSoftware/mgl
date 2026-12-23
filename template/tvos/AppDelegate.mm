@@ -39,7 +39,7 @@
      *  オーディオの初期化モード
      *      作るゲームにとって都合の良いモードを指定してください．
      *      オーディオ再生が不要な場合には None を指定できます．
-     *      iOSでは1chのモードを使用することはできません．
+     *      tvOSでは1chのモード、およびSystemDefaultを使用することはできません．
      */
     initializer.SetAudioInitializeMode(MGL::Audio::InitializeMode::Sample44k2ch);
 

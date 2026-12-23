@@ -51,7 +51,7 @@ enum class PixelFormat : uint32_t
     //  全てを列挙するときりがないので，とりあえず使いそうなもののみを選定．
     //  ここに無くてもレンダラデリゲート側で使用することは可能．（アプリケーション側からはUnknownになる）
 
-    Invalid = 0xFFFFFFFF  //!< 無効値
+    Invalid = 0xFFFFFFFF, //!< 無効値
 };
 
 //! サンプラー

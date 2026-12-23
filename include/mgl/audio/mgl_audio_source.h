@@ -46,7 +46,7 @@ public:
      *  \param[in]  isAutoRemove    再生終了時に自動で削除するかのフラグ
      */
     /* ------------------------------------------------------------------------- */
-    Source(VoiceKey voiceKey, bool isAutoRemove = true) noexcept
+    explicit Source(VoiceKey voiceKey, bool isAutoRemove = true) noexcept
         : Source()
     {
         Attach(voiceKey, isAutoRemove);

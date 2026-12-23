@@ -51,7 +51,7 @@ enum class Language : uint32_t
     Ukrainian,              //!< ウクライナ語
     Vietnamese,             //!< ベトナム語
 
-    Invalid = 0xFFFFFFFF    //!< 無効な言語
+    Invalid = 0xFFFFFFFF,   //!< 無効な言語
 };
 
 //! ロケール情報

@@ -191,7 +191,7 @@ constexpr size_t kGamepadEntryMax = static_cast<size_t>(PadEntry::Reserve_MaxPla
 enum class PadPriority : uint8_t
 {
     Low,    //!< 低
-    High    //!< 高
+    High,   //!< 高
 };
 
 //! ゲームパッドのデバイス情報

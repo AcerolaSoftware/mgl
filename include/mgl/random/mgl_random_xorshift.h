@@ -37,9 +37,9 @@ public:
     /* ------------------------------------------------------------------------- */
     constexpr uint32_t Get() noexcept
     {
-        _seed = _seed ^ (_seed << 13);
-        _seed = _seed ^ (_seed >> 17);
-        _seed = _seed ^ (_seed << 5);
+        _seed = _seed ^ (_seed << 13u);
+        _seed = _seed ^ (_seed >> 17u);
+        _seed = _seed ^ (_seed << 5u);
 
         return _seed;
     }

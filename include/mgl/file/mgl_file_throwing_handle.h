@@ -42,7 +42,7 @@ public:
     /* ------------------------------------------------------------------------- */
     [[nodiscard]] MGL_MAYBE_CONSTEXPR bool IsOpen() const noexcept
     {
-        return (_work) ? _work->IsOpen() : false;
+        return _work ? _work->IsOpen() : false;
     }
 
     size_t Read(void *buffer, size_t size);

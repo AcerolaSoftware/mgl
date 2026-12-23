@@ -84,7 +84,7 @@ bool TextStream::Load(const File::PathView &filepath, Encoding encoding) noexcep
         _buffer = _loadBuffer.get();
         _encoding = encoding;
     }
-    catch (const File::Exception &fileException)
+    catch ([[maybe_unused]] const File::Exception &fileException)
     {
         MGL_ERROR(fileException.what());
 

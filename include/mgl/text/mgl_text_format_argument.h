@@ -11,6 +11,9 @@
 #ifndef INCGUARD_MGL_TEXT_FORMAT_ARGUMENT_H_1622208320
 #define INCGUARD_MGL_TEXT_FORMAT_ARGUMENT_H_1622208320
 
+#include <filesystem>
+#include <string>
+
 #include <mgl/file/mgl_file_path_view.h>
 #include <mgl/stl/mgl_stl_containers.h>
 #include <mgl/stl/mgl_stl_string.h>
@@ -80,6 +83,14 @@ public:
             _i = 0;
             _string = value;
         }
+        // std::string型とstd::filesystem::path型
+        // Note: C++20以降であればrequires式を用いてc_str()が呼び出し可能であるかを調べた方が良い。
+        else if constexpr (std::is_same_v<T, std::string> || std::is_same_v<T, std::filesystem::path>)
+        {
+            _type = Type::String;
+            _i = 0;
+            _string = value.c_str();
+        }
         // その他 const char *型に変換可能な型
         else if constexpr (std::is_convertible_v<T, const char *>)
         {
@@ -87,7 +98,7 @@ public:
             _i = 0;
             _string = value;
         }
-        // 上記以外のポインタ型
+        // const char *以外のポインタ型
         else if constexpr (std::is_pointer_v<T>)
         {
             _type = Type::Pointer;

@@ -441,7 +441,7 @@ const Text::IndexedCharacter *IndexedFontResource::GetRubyWidth(
         }
         else if (const auto *glyph = GetGlyph(character, FontFaceType::Ruby, fontOption); glyph != nullptr)
         {
-            rubyTextWidth += (glyph->advance) * fontOption.scale.x;
+            rubyTextWidth += glyph->advance * fontOption.scale.x;
         }
     }
 

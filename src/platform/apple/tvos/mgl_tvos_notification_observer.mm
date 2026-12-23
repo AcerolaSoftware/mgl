@@ -13,6 +13,7 @@
 
 #import <mgl/event/mgl_event.h>
 #import <AVFoundation/AVFoundation.h>
+#import <UIKit/UIKit.h>
 
 @implementation MGLtvOSNotificationObserver
 
@@ -23,32 +24,52 @@
 /* ------------------------------------------------------------------------- */
 - (id)init
 {
+    self = [super init];
+    
     NSNotificationCenter *notificationCenter = [NSNotificationCenter defaultCenter];
         
-    // オーディオセッションの停止と再開（tvOSで必要かどうかは分からないけど，一応iOSと同じ処理をさせておく）
-    [notificationCenter addObserver:self
-                           selector:@selector(audioSessionInterruptionObserver:)
-                               name:@"AVAudioSessionInterruptionNotification"
-                             object:nil];
+    // tvOS 27以降
+    if (@available(tvOS 27.0, *))
+    {
+        // オーディオセッションの停止
+        [notificationCenter addObserver:self
+                               selector:@selector(audioSessionDidBecomeInactiveObserver:)
+                                   name:AVAudioSessionDidBecomeInactiveNotification
+                                 object:nil];
+
+        // オーディオセッションの再開
+        [notificationCenter addObserver:self
+                               selector:@selector(audioSessionResumptionRecommendationObserver:)
+                                   name:AVAudioSessionResumptionRecommendationNotification
+                                 object:nil];
+    }
+    // tvOS 26以前
+    else
+    {
+        // オーディオセッションの停止と再開
+        [notificationCenter addObserver:self
+                               selector:@selector(audioSessionInterruptionObserver:)
+                                   name:AVAudioSessionInterruptionNotification
+                                 object:nil];
+    }
     
     // アプリケーションの中断コールバック
     [notificationCenter addObserver:self
                            selector:@selector(applicationWillResignActiveObserver:)
-                               name:@"UIApplicationWillResignActiveNotification"
+                               name:UIApplicationWillResignActiveNotification
                              object:nil];
 
     return self;
 }
 
-
 /* ------------------------------------------------------------------------- */
 /*!
- *  \brief      オーディオの中断と再開
+ *  \brief      オーディオの中断と再開（tvOS 26以前）
  */
 /* ------------------------------------------------------------------------- */
 - (void)audioSessionInterruptionObserver:(NSNotification *)notification
 {
-    NSNumber *interruptType = [notification.userInfo objectForKey:@"AVAudioSessionInterruptionTypeKey"];
+    NSNumber *interruptType = [notification.userInfo objectForKey:AVAudioSessionInterruptionTypeKey];
     
     // 中断
     if ([interruptType unsignedIntegerValue] == AVAudioSessionInterruptionTypeBegan)
@@ -62,6 +83,47 @@
     }
 }
 
+/* ------------------------------------------------------------------------- */
+/*!
+ *  \brief      オーディオの中断（tvOS 27以降）
+ */
+/* ------------------------------------------------------------------------- */
+- (void)audioSessionDidBecomeInactiveObserver:(NSNotification *)notification
+{
+    if (@available(tvOS 27.0, *))
+    {
+        AVAudioSessionDeactivationContext *context = notification.userInfo[AVAudioSessionDeactivationContextKey];
+        
+        if (context.source == AVAudioSessionDeactivationSourceSystem)
+        {
+            MGL::Event::Notify(MGL::Event::NotifyType::AudioSuspend);
+        }
+    }
+}
+
+/* ------------------------------------------------------------------------- */
+/*!
+ *  \brief      オーディオの再開（tvOS 27以降）
+ */
+/* ------------------------------------------------------------------------- */
+- (void)audioSessionResumptionRecommendationObserver:(NSNotification *)notification
+{
+#if 0
+    // Note:
+    //  もし通知されたrecommendationを参照して再開の可否を判別するなら次のようにする。
+    //  MGLはゲーム用途特化のライブラリなので、セッションカテゴリをAmbientにしつつ常に再開で問題ないという想定。
+    if (@available(tvOS 27.0, *))
+    {
+        AVAudioSessionResumptionContext *context = notification.userInfo[AVAudioSessionResumptionContextKey];
+        if (context.recommendation == AVAudioSessionResumptionRecommendationShouldResume)
+        {
+            MGL::Event::Notify(MGL::Event::NotifyType::AudioResume);
+        }
+    }
+#else
+    MGL::Event::Notify(MGL::Event::NotifyType::AudioResume);
+#endif
+}
 
 /* ------------------------------------------------------------------------- */
 /*!

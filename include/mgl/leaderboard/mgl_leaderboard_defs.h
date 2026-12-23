@@ -32,14 +32,14 @@ using OptionDataArray = STL::vector<uint32_t>;
 enum class SortType : uint8_t
 {
     Descending,    //!< 降順（大→小）
-    Ascending      //!< 昇順（小→大）
+    Ascending,     //!< 昇順（小→大）
 };
 
 //! プレイヤーのスコープ
 enum class PlayerScope : uint8_t
 {
     Global,    //!< 全体
-    Friend     //!< フレンドのみ
+    Friend,    //!< フレンドのみ
 };
 
 //! エントリデータ

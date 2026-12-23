@@ -33,6 +33,7 @@ public:
     static void Unregister(FinalizeFunction function) noexcept;
 
 private:
+    // NOLINTNEXTLINE(cert-err58-cpp): これは後ほど何とかしたい。
     static inline std::list<FinalizeFunction> _functions;    // staticなのでMGL::STL::listは使用できない
     static inline std::unique_ptr<std::recursive_mutex> _mutex;
 };
@@ -61,7 +62,7 @@ public:
             }
         }
 
-        return *(instance.get());
+        return *instance.get();
     }
 
     /* ------------------------------------------------------------------------- */
@@ -74,7 +75,7 @@ public:
     {
         auto &instance = T::GetInstanceRef();
         assert(instance.get());
-        return *(instance.get());
+        return *instance.get();
     }
 
     /* ------------------------------------------------------------------------- */
@@ -113,7 +114,7 @@ public:
     
 protected:
     // 外から作れないようコンストラクタはprotectedに定義
-    SharedSingleton() noexcept = default;
+    SharedSingleton() noexcept = default;   // NOLINT(*-crtp-constructor-accessibility): privateにはできないのでprotectedにしている。
 };
 
 
@@ -190,7 +191,7 @@ public:
     
 protected:
     // 外から作れないようコンストラクタはprotectedに定義
-    StaticSingleton() noexcept = default;
+    StaticSingleton() noexcept = default;   // NOLINT(*-crtp-constructor-accessibility): privateにはできないのでprotectedにしている。
 
 private:
     static inline STL::unique_ptr<T> _instance = nullptr;

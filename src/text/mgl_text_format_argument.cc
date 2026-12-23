@@ -420,7 +420,7 @@ STL::string FormatArgument::ToStringFromNumber(const FormatOptions &options) con
     // 区切りの桁数と記号を取得
     const auto &locale = System::Locale();
     const int32_t separateNumberOfDigit = locale.GetGroupingSize();
-    const char separateSymbol = *(locale.GetGroupingSeparator());
+    const char separateSymbol = *locale.GetGroupingSeparator();
     int32_t separateCount = separateNumberOfDigit;
 
     char buffer[kWidthMax + 1];
@@ -498,7 +498,7 @@ STL::string FormatArgument::ToStringFromDecimal(const FormatOptions &options) co
     // 区切りの桁数と記号を取得
     const System::Locale locale;
     const int32_t separateNumberOfDigit = locale.GetGroupingSize();
-    const char pointSymbol = *(locale.GetDecimalSeparator());
+    const char pointSymbol = *locale.GetDecimalSeparator();
     int32_t separateCount = separateNumberOfDigit;
 
     STL::string result;

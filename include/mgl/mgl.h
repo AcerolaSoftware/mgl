@@ -19,7 +19,6 @@
 #include <mgl/common/mgl_byte_stream.h>
 #include <mgl/common/mgl_color32.h>
 #include <mgl/common/mgl_range.h>
-#include <mgl/common/mgl_raw_ptr.h>
 #include <mgl/common/mgl_unique_ptr.h>
 #include <mgl/file/mgl_file.h>
 #include <mgl/initialize/mgl_initialize.h>

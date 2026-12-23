@@ -19,7 +19,7 @@ namespace MGL::UI
 enum class ScopeOutBehavior : uint8_t
 {
     Unfocus,    //!< フォーカス状態を解除
-    Keep        //!< フォーカス状態を保持
+    Keep,       //!< フォーカス状態を保持
 };
 
 //! 入力の有効範囲
@@ -40,7 +40,7 @@ public:
      *  \param[in]  behavior    入力範囲外に出た際の挙動
      */
     /* ------------------------------------------------------------------------- */
-    constexpr InputScope(const Rectangle &scope,
+    explicit constexpr InputScope(const Rectangle &scope,
                          ScopeOutBehavior behavior = ScopeOutBehavior::Unfocus) noexcept
         : _isValid(scope.width <= 0.0f || scope.height <= 0.0f)
         , _scope(scope)

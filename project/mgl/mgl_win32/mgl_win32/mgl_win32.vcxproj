@@ -143,6 +143,7 @@
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color.h" />
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color32.h" />
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_color_xterm.h" />
+    <ClInclude Include="..\..\..\..\include\mgl\common\mgl_false_v.h" />
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_range.h" />
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_result_wrapper.h" />
     <ClInclude Include="..\..\..\..\include\mgl\common\mgl_singleton.h" />

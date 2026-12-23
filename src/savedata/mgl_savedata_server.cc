@@ -162,7 +162,7 @@ bool Server::SaveRequest(const STL::vector<RequestInfo> &requests, bool async, b
     _requests = requests;
 
     // 保存処理
-    auto saveProcess = [this, haltOnError]()
+    auto saveProcess = [this, haltOnError]
     {
         for (const auto &argument : _requests)
         {
@@ -223,7 +223,7 @@ bool Server::LoadRequest(const STL::vector<RequestInfo> &requests, bool async, b
     _requests = requests;
 
     // 読み込み処理
-    auto loadProcess = [this, haltOnError, errorOnFileNotExist]()
+    auto loadProcess = [this, haltOnError, errorOnFileNotExist]
     {
         for (const auto &argument : _requests)
         {

@@ -1,4 +1,3 @@
-// SPDX-License-Identifier: Zlib
 /* ------------------------------------------------------------------------- */
 /*!
  *  \file       mgl_version.h
@@ -17,12 +16,12 @@
 #define MGL_MAKE_VERSION(major, minor, patch) \
     ((major) * 10000000 + (minor) * 10000 + (patch))
 
-// NOLINTBEGIN(modernize-macro-to-enum)
+// NOLINTBEGIN(modernize-macro-to-enum, cppcoreguidelines-macro-to-enum)
 // Note: マクロのバージョン情報はプリプロセッサが判別するためのものなので列挙型にできない。
 #define MGL_MAJOR_VERSION 1     //!< メジャーバージョン
 #define MGL_MINOR_VERSION 1     //!< マイナーバージョン
-#define MGL_PATCH_VERSION 19    //!< パッチバージョン
-// NOLINTEND(modernize-macro-to-enum)
+#define MGL_PATCH_VERSION 20    //!< パッチバージョン
+// NOLINTEND(modernize-macro-to-enum, cppcoreguidelines-macro-to-enum)
 
 //! 現在のMGLのバージョンを表すマクロ
 #define MGL_CURRENT_VERSION \

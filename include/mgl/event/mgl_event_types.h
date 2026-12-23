@@ -55,7 +55,7 @@ enum class NotifyType : uint8_t
     // 以下予約
     Reserve_Start,                             //!< 予約開始位置
     Reserve_ValidTypeCount = Reserve_Start,    //!< 有効な通知タイプの最大数
-    Reserve_Invalid                            //!< 無効な通知タイプ
+    Reserve_Invalid,                           //!< 無効な通知タイプ
 };
 
 //! 有効な通知タイプの数
